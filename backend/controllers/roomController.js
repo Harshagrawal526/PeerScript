@@ -1,4 +1,3 @@
-import crypto from "node:crypto";
 import Room from "../models/Room.js";
 
 // Handles the creator field whether or not it has been populated.
@@ -31,7 +30,6 @@ const nextUntitledName = async (creatorId) => {
 
 // POST /api/rooms
 export const createRoom = async (req, res) => {
-  const roomId = crypto.randomUUID();
   let { name, isPublic, code } = req.body;
 
   if (!name || name.trim() === "") {
@@ -39,7 +37,6 @@ export const createRoom = async (req, res) => {
   }
 
   const room = await Room.create({
-    roomId,
     name,
     creator: req.user.id,
     isPublic,
@@ -49,8 +46,7 @@ export const createRoom = async (req, res) => {
   res.status(201).json({
     success: true,
     room: {
-      id: room._id,
-      roomId: room.roomId,
+      _id: room._id,
       name: room.name,
       isPublic: room.isPublic,
       createdAt: room.createdAt,
@@ -61,15 +57,15 @@ export const createRoom = async (req, res) => {
 // GET /api/rooms
 export const getRooms = async (req, res) => {
   const rooms = await Room.find({ creator: req.user.id })
-    .select("roomId name isPublic updatedAt createdAt")
+    .select("name isPublic updatedAt createdAt")
     .sort({ updatedAt: -1 });
 
   res.json({ success: true, rooms });
 };
 
-// GET /api/rooms/:roomId
+// GET /api/rooms/:id
 export const getRoom = async (req, res) => {
-  const room = await Room.findOne({ roomId: req.params.roomId }).populate(
+  const room = await Room.findById(req.params.roomId).populate(
     "creator",
     "username",
   );
@@ -91,8 +87,7 @@ export const getRoom = async (req, res) => {
   res.json({
     success: true,
     room: {
-      id: room._id,
-      roomId: room.roomId,
+      _id: room._id,
       name: room.name,
       isPublic: room.isPublic,
       creator: room.creator,
@@ -103,9 +98,9 @@ export const getRoom = async (req, res) => {
   });
 };
 
-// PUT /api/rooms/:roomId
+// PUT /api/rooms/:id
 export const updateRoom = async (req, res) => {
-  const room = await Room.findOne({ roomId: req.params.roomId });
+  const room = await Room.findById(req.params.roomId);
 
   if (!room) {
     return res.status(404).json({
@@ -127,16 +122,15 @@ export const updateRoom = async (req, res) => {
   res.json({
     success: true,
     room: {
-      id: room._id,
-      roomId: room.roomId,
+      _id: room._id,
       name: room.name,
     },
   });
 };
 
-// DELETE /api/rooms/:roomId
+// DELETE /api/rooms/:id
 export const deleteRoom = async (req, res) => {
-  const room = await Room.findOne({ roomId: req.params.roomId });
+  const room = await Room.findById(req.params.roomId);
 
   if (!room) {
     return res.status(404).json({

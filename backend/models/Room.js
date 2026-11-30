@@ -2,11 +2,6 @@ import mongoose from "mongoose";
 
 const RoomSchema = new mongoose.Schema(
   {
-    roomId: {
-      type: String,
-      required: true,
-      unique: true, // builds the index
-    },
     name: {
       type: String,
       trim: true,

@@ -38,7 +38,7 @@ const activeRooms = new Map();
 // same afterwards, and only the first is safe to save.
 const loadRoomIntoDoc = async (roomId, ydoc) => {
   try {
-    const dbRoom = await Room.findOne({ roomId });
+    const dbRoom = await Room.findById(roomId);
     if (dbRoom) {
       ydoc.transact(() => {
         LANGUAGES.forEach((language) => {
@@ -105,11 +105,7 @@ const persistRoom = async (roomId) => {
   });
 
   try {
-    await Room.findOneAndUpdate(
-      { roomId },
-      { code },
-      { upsert: true, new: true },
-    );
+    await Room.findByIdAndUpdate(roomId, { code });
     room.dirty = false;
   } catch (error) {
     console.error("Error saving to database:", error);
@@ -130,7 +126,7 @@ const schedulePersist = (roomId) => {
 // any authenticated user. Rooms not in the DB are denied. Fails closed on DB errors.
 const canAccessRoom = async (roomId, socket) => {
   try {
-    const dbRoom = await Room.findOne({ roomId }).select("isPublic creator");
+    const dbRoom = await Room.findById(roomId).select("isPublic creator");
     if (!dbRoom) return false;
     if (dbRoom.isPublic) return true;
     return !!(

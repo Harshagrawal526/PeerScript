@@ -47,7 +47,7 @@ function ScratchpadPage() {
         },
       });
       if (ok) {
-        navigate(`/app?room=${data.room.roomId}`);
+        navigate(`/app?room=${data.room._id}`);
         // localStorage is intentionally left untouched
       } else {
         alert(data?.message || "Failed to save room. Please try again.");

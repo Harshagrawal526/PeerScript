@@ -37,7 +37,7 @@ function Home() {
       });
 
       if (ok) {
-        navigate(`/app?room=${data.room.roomId}`);
+        navigate(`/app?room=${data.room._id}`);
       }
     } catch (error) {
       console.error("Quick create error:", error);

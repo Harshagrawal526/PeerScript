@@ -31,7 +31,7 @@ function Dashboard() {
 
     try {
       const room = await createRoom(newRoomName);
-      if (room) navigate(`/app?room=${room.roomId}`);
+      if (room) navigate(`/app?room=${room._id}`);
     } catch (error) {
       console.error("Create room error:", error);
       alert("Failed to create room");
@@ -64,7 +64,7 @@ function Dashboard() {
     setRenaming(true);
 
     try {
-      if (await renameRoom(renamingRoom.roomId, newRoomName.trim())) {
+      if (await renameRoom(renamingRoom._id, newRoomName.trim())) {
         setShowRenameModal(false);
         setRenamingRoom(null);
         setNewRoomName("");
@@ -165,7 +165,7 @@ function Dashboard() {
 
                   <div className="flex gap-2">
                     <button
-                      onClick={() => navigate(`/app?room=${room.roomId}`)}
+                      onClick={() => navigate(`/app?room=${room._id}`)}
                       className="flex-1 bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium cursor-pointer"
                     >
                       Open
@@ -182,7 +182,7 @@ function Dashboard() {
                       ✏️
                     </button>
                     <button
-                      onClick={() => handleDeleteRoom(room.roomId)}
+                      onClick={() => handleDeleteRoom(room._id)}
                       className="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors cursor-pointer"
                       title="Delete"
                     >

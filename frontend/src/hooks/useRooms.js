@@ -41,7 +41,7 @@ export const useRooms = () => {
   const deleteRoom = useCallback(async (roomId) => {
     const { ok } = await api.delete(`/api/rooms/${roomId}`);
     if (ok)
-      setRooms((previous) => previous.filter((room) => room.roomId !== roomId));
+      setRooms((previous) => previous.filter((room) => room._id !== roomId));
     return ok;
   }, []);
 
@@ -50,7 +50,7 @@ export const useRooms = () => {
     if (ok) {
       setRooms((previous) =>
         previous.map((room) =>
-          room.roomId === roomId ? { ...room, name: data.room.name } : room,
+          room._id === roomId ? { ...room, name: data.room.name } : room,
         ),
       );
     }
