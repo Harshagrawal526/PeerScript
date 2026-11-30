@@ -7,7 +7,7 @@ import {
 } from "../validators/index.js";
 import {
   createRoom,
-  getMyRooms,
+  getRooms,
   getRoom,
   updateRoom,
   deleteRoom,
@@ -17,7 +17,7 @@ const router = express.Router();
 
 router.post("/", requireAuth, createRoomValidator, validateRequest, createRoom);
 
-router.get("/my-rooms", requireAuth, getMyRooms);
+router.get("/", requireAuth, getRooms);
 
 router.get("/:roomId", optionalAuth, getRoom);
 

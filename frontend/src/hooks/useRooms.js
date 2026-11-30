@@ -13,7 +13,7 @@ export const useRooms = () => {
 
     const fetchRooms = async () => {
       try {
-        const { ok, data } = await api.get("/api/rooms/my-rooms");
+        const { ok, data } = await api.get("/api/rooms");
         if (ok && !cancelled) setRooms(data.rooms);
       } catch (error) {
         console.error("Fetch rooms error:", error);

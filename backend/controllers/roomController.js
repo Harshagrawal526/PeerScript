@@ -58,8 +58,8 @@ export const createRoom = async (req, res) => {
   });
 };
 
-// GET /api/rooms/my-rooms
-export const getMyRooms = async (req, res) => {
+// GET /api/rooms
+export const getRooms = async (req, res) => {
   const rooms = await Room.find({ creator: req.user.id })
     .select("roomId name isPublic updatedAt createdAt")
     .sort({ updatedAt: -1 });
