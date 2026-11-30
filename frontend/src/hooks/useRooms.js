@@ -31,7 +31,7 @@ export const useRooms = () => {
 
   const createRoom = useCallback(async (name) => {
     const { ok, data } = await api.post("/api/rooms", {
-      name: name || "Untitled Project",
+      name: name,
     });
     return ok ? data.room : null;
   }, []);

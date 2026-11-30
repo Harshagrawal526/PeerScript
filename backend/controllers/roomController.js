@@ -1,9 +1,7 @@
 import crypto from "node:crypto";
 import Room from "../models/Room.js";
 
-// The schema allows a room with no creator, so ownership checks have to cope
-// with one; dereferencing it blindly turned a 403 into a 500. Handles the
-// creator field whether or not it has been populated.
+// Handles the creator field whether or not it has been populated.
 const isCreator = (room, userId) => {
   if (!room.creator || !userId) return false;
   const creatorId = room.creator._id || room.creator;
@@ -36,9 +34,9 @@ const MAX_CODE_BYTES = 512 * 1024; // 512 KB
 // POST /api/rooms
 export const createRoom = async (req, res) => {
   const roomId = crypto.randomUUID();
-  let { name, isPublic = true, code } = req.body;
+  let { name, isPublic, code } = req.body;
 
-  if (!name || name.trim() === "" || name === "Untitled Project") {
+  if (!name || name.trim() === "") {
     name = await nextUntitledName(req.user.id);
   }
 

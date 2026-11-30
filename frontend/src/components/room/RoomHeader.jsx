@@ -128,7 +128,7 @@ const RoomHeader = ({
         {/* Center: Room Name (hidden on small screens, truncated otherwise) */}
         <div className="hidden md:block absolute left-1/2 -translate-x-1/2">
           <div className="bg-white/20 px-4 py-1 rounded-full backdrop-blur-sm font-bold text-lg max-w-[28vw] truncate">
-            {roomName || "Untitled Room"}
+            {roomName || "Untitled Project"}
           </div>
         </div>
 

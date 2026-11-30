@@ -9,7 +9,6 @@ const RoomSchema = new mongoose.Schema(
     },
     name: {
       type: String,
-      default: "Untitled Project",
       trim: true,
       maxlength: 50,
     },
