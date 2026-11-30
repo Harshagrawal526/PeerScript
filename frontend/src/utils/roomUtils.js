@@ -1,6 +1,3 @@
-// Generate a unique room ID for use when joining via a manually-entered ID
-export const generateRoomId = () => crypto.randomUUID();
-
 export const extractRoomIdFromInput = (input) => {
   try {
     if (input.includes("http://") || input.includes("https://")) {
