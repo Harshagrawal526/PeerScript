@@ -1,5 +1,5 @@
+import crypto from "node:crypto";
 import Room from "../models/Room.js";
-import { generateRoomId } from "../utils/roomId.js";
 
 // The schema allows a room with no creator, so ownership checks have to cope
 // with one; dereferencing it blindly turned a 403 into a 500. Handles the
@@ -35,7 +35,7 @@ const MAX_CODE_BYTES = 512 * 1024; // 512 KB
 
 // POST /api/rooms
 export const createRoom = async (req, res) => {
-  const roomId = generateRoomId();
+  const roomId = crypto.randomUUID();
   let { name, isPublic = true, code } = req.body;
 
   if (!name || name.trim() === "" || name === "Untitled Project") {
