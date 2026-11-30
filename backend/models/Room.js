@@ -5,7 +5,7 @@ const RoomSchema = new mongoose.Schema(
     roomId: {
       type: String,
       required: true,
-      unique: true, // already builds the index; a separate index: true duplicates it
+      unique: true, // builds the index
     },
     name: {
       type: String,
@@ -16,7 +16,7 @@ const RoomSchema = new mongoose.Schema(
     creator: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: false, // Allow anonymous rooms for now
+      required: true,
     },
     code: {
       html: {
