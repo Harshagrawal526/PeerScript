@@ -49,7 +49,6 @@ export const createRoom = async (req, res) => {
       _id: room._id,
       name: room.name,
       isPublic: room.isPublic,
-      createdAt: room.createdAt,
     },
   });
 };
@@ -57,7 +56,7 @@ export const createRoom = async (req, res) => {
 // GET /api/rooms
 export const getRooms = async (req, res) => {
   const rooms = await Room.find({ creator: req.user.id })
-    .select("name isPublic updatedAt createdAt")
+    .select("name isPublic updatedAt")
     .sort({ updatedAt: -1 });
 
   res.json({ success: true, rooms });
@@ -93,7 +92,6 @@ export const getRoom = async (req, res) => {
       creator: room.creator,
       code: room.code,
       updatedAt: room.updatedAt,
-      createdAt: room.createdAt,
     },
   });
 };
