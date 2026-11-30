@@ -5,7 +5,6 @@ import {
   handleJoinRoom,
   handleLeaveRoom,
   handleDisconnect,
-  handleSetUsername,
   handleSendMessage,
   handleYjsRequestSync,
   handleYjsUpdate,
@@ -34,7 +33,6 @@ export default function initSocket(server) {
     socket.on("yjs-request-sync", guard(handleYjsRequestSync(io, socket)));
     socket.on("yjs-update", guard(handleYjsUpdate(io, socket)));
     socket.on("yjs-awareness", guard(handleYjsAwareness(io, socket)));
-    socket.on("set-username", guard(handleSetUsername(io, socket)));
     socket.on("send-message", guard(handleSendMessage(io, socket)));
     socket.on("disconnect", guard(handleDisconnect(io, socket)));
   });

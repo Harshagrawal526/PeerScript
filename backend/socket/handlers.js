@@ -95,8 +95,7 @@ const persistRoom = async (roomId) => {
   const room = activeRooms.get(roomId);
   if (!room || !room.dirty) return;
 
-  // The load failed, so this doc is empty for the wrong reason and the upsert
-  // below would replace the room's saved code with nothing.
+  // The load failed, so this doc is empty for the wrong reason.
   if (!room.loaded) return;
 
   const code = {};
@@ -238,55 +237,24 @@ const handleYjsAwareness =
     socket.to(roomId).emit("yjs-awareness", update);
   };
 
-const handleSetUsername =
-  (io, socket) =>
-  ({ roomId, username: rawUsername }) => {
-    const username = asText(rawUsername, MAX_USERNAME_LENGTH);
-    if (!username || !socket.rooms.has(roomId)) return;
-
-    if (activeRooms.has(roomId)) {
-      const room = activeRooms.get(roomId);
-
-      if (room.usernames.has(username)) {
-        socket.emit("username-taken");
-        return;
-      }
-
-      const user = room.users.get(socket.id);
-
-      if (user) {
-        if (user.username) {
-          room.usernames.delete(user.username);
-        }
-
-        user.username = username;
-        room.usernames.add(username);
-        socket.emit("username-accepted");
-        socket.to(roomId).emit("user-joined-chat", { username });
-      }
-    }
-  };
-
 const handleSendMessage =
   (io, socket) =>
   ({ roomId, message: rawMessage }) => {
     const message = asText(rawMessage, MAX_MESSAGE_LENGTH);
     if (!message || !socket.rooms.has(roomId)) return;
 
-    if (activeRooms.has(roomId)) {
-      const room = activeRooms.get(roomId);
-      const user = room.users.get(socket.id);
+    const room = activeRooms.get(roomId);
+    const user = room?.users.get(socket.id);
 
-      if (user && user.username) {
-        const messageData = {
-          username: user.username,
-          message,
-          timestamp: Date.now(),
-          socketId: socket.id,
-        };
+    if (user && user.username) {
+      const messageData = {
+        username: user.username,
+        message,
+        timestamp: Date.now(),
+        socketId: socket.id,
+      };
 
-        io.to(roomId).emit("chat-message", messageData);
-      }
+      io.to(roomId).emit("chat-message", messageData);
     }
   };
 
@@ -342,7 +310,6 @@ export {
   handleJoinRoom,
   handleLeaveRoom,
   handleDisconnect,
-  handleSetUsername,
   handleSendMessage,
   handleYjsRequestSync,
   handleYjsUpdate,
