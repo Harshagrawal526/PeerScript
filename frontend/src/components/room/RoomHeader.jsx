@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { copyToClipboard } from "../../utils/roomUtils";
 import { exportAsHTML } from "../../utils/exportUtils";
