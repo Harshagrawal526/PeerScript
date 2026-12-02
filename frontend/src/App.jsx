@@ -1,17 +1,15 @@
 import { lazy, Suspense } from "react";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import Dashboard from "./pages/Dashboard";
+import NotFound from "./pages/NotFound";
 
-// Each page loads as its own chunk, so the editor (CodeMirror + Yjs) is
-// only downloaded when a room is actually opened
-const Home = lazy(() => import("./pages/Home"));
 const EditorPage = lazy(() => import("./pages/EditorPage"));
 const ScratchpadPage = lazy(() => import("./pages/ScratchpadPage"));
-const About = lazy(() => import("./pages/About"));
-const Login = lazy(() => import("./pages/Login"));
-const Register = lazy(() => import("./pages/Register"));
-const Dashboard = lazy(() => import("./pages/Dashboard"));
-const NotFound = lazy(() => import("./pages/NotFound"));
 
 const Loader = () => (
   <div className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100">
@@ -25,14 +23,14 @@ const Loader = () => (
 const page = (element) => <Suspense fallback={<Loader />}>{element}</Suspense>;
 
 const router = createBrowserRouter([
-  { path: "/", element: page(<Home />) },
+  { path: "/", element: <Home /> },
   { path: "/app", element: page(<EditorPage />) },
   { path: "/scratchpad", element: page(<ScratchpadPage />) },
-  { path: "/about", element: page(<About />) },
-  { path: "/login", element: page(<Login />) },
-  { path: "/register", element: page(<Register />) },
-  { path: "/dashboard", element: page(<Dashboard />) },
-  { path: "*", element: page(<NotFound />) },
+  { path: "/about", element: <About /> },
+  { path: "/login", element: <Login /> },
+  { path: "/register", element: <Register /> },
+  { path: "/dashboard", element: <Dashboard /> },
+  { path: "*", element: <NotFound /> },
 ]);
 
 function App() {
