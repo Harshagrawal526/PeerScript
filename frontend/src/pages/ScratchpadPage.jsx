@@ -49,7 +49,8 @@ function ScratchpadPage() {
       navigate(`/app?room=${data.room._id}`);
       // localStorage is intentionally left untouched
     } catch (error) {
-      alert(error.message || "Failed to save room. Please try again.");
+      console.error("Save Scratchpad room error:", error);
+      alert("Could not save the room. Please try again.");
     } finally {
       setSaving(false);
     }

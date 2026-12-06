@@ -38,7 +38,7 @@ function Home() {
       navigate(`/app?room=${data.room._id}`);
     } catch (error) {
       console.error("Quick create error:", error);
-      alert("Failed to create room");
+      alert("Could not create the room. Please try again.");
     } finally {
       setCreatingQuick(false);
     }
