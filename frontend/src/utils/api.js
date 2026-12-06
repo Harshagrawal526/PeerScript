@@ -1,6 +1,6 @@
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3001";
 
-const request = async (path, { method = "GET", body } = {}) => {
+const request = async (path, { method, body } = {}) => {
   const headers = {};
   if (body !== undefined) headers["Content-Type"] = "application/json";
 
@@ -18,11 +18,15 @@ const request = async (path, { method = "GET", body } = {}) => {
     // Response had no JSON body
   }
 
-  return { ok: response.ok, status: response.status, data };
+  if (!response.ok) {
+    throw new Error(data?.message || `Request failed with status ${response.status}`);
+  }
+
+  return { data };
 };
 
 export const api = {
-  get: (path) => request(path),
+  get: (path) => request(path, { method: "GET" }),
   post: (path, body) => request(path, { method: "POST", body }),
   put: (path, body) => request(path, { method: "PUT", body }),
   delete: (path) => request(path, { method: "DELETE" }),

@@ -32,13 +32,10 @@ function Home() {
     setCreatingQuick(true);
 
     try {
-      const { ok, data } = await api.post("/api/rooms", {
+      const { data } = await api.post("/api/rooms", {
         name: quickRoomName || "",
       });
-
-      if (ok) {
-        navigate(`/app?room=${data.room._id}`);
-      }
+      navigate(`/app?room=${data.room._id}`);
     } catch (error) {
       console.error("Quick create error:", error);
       alert("Failed to create room");

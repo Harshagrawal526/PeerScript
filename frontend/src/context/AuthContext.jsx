@@ -18,14 +18,9 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const { ok, data } = await api.get("/api/auth/me");
-        if (ok) {
-          setUser(data.user);
-          setToken(data.token);
-        } else {
-          setUser(null);
-          setToken(null);
-        }
+        const { data } = await api.get("/api/auth/me");
+        setUser(data.user);
+        setToken(data.token);
       } catch (error) {
         console.error("Auth check error:", error);
         setUser(null);
@@ -41,50 +36,36 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (username, email, password) => {
     try {
-      const { ok, data } = await api.post("/api/auth/register", {
+      const { data } = await api.post("/api/auth/register", {
         username,
         email,
         password,
       });
 
-      if (ok) {
-        const session = await api.get("/api/auth/me");
-        setUser(data.user);
-        setToken(session.ok ? session.data.token : null);
-        return { success: true };
-      } else {
-        return {
-          success: false,
-          message: data?.message || "Registration failed",
-        };
-      }
+      const session = await api.get("/api/auth/me");
+      setUser(data.user);
+      setToken(session.data.token);
+      return { success: true };
     } catch (error) {
       console.error("Register error:", error);
-      return { success: false, message: "Network error" };
+      return { success: false, message: error.message || "Network error" };
     }
   };
 
   const login = async (email, password) => {
     try {
-      const { ok, data } = await api.post("/api/auth/login", {
+      const { data } = await api.post("/api/auth/login", {
         email,
         password,
       });
 
-      if (ok) {
-        const session = await api.get("/api/auth/me");
-        setUser(data.user);
-        setToken(session.ok ? session.data.token : null);
-        return { success: true };
-      } else {
-        return {
-          success: false,
-          message: data?.message || "Login failed",
-        };
-      }
+      const session = await api.get("/api/auth/me");
+      setUser(data.user);
+      setToken(session.data.token);
+      return { success: true };
     } catch (error) {
       console.error("Login error:", error);
-      return { success: false, message: "Network error" };
+      return { success: false, message: error.message || "Network error" };
     }
   };
 

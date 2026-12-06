@@ -39,21 +39,17 @@ function ScratchpadPage() {
     if (!collab || saving) return;
     setSaving(true);
     try {
-      const { ok, data } = await api.post("/api/rooms", {
+      const { data } = await api.post("/api/rooms", {
         code: {
           html: collab.ytexts.html.toString(),
           css: collab.ytexts.css.toString(),
           js: collab.ytexts.js.toString(),
         },
       });
-      if (ok) {
-        navigate(`/app?room=${data.room._id}`);
-        // localStorage is intentionally left untouched
-      } else {
-        alert(data?.message || "Failed to save room. Please try again.");
-      }
-    } catch {
-      alert("Network error. Please try again.");
+      navigate(`/app?room=${data.room._id}`);
+      // localStorage is intentionally left untouched
+    } catch (error) {
+      alert(error.message || "Failed to save room. Please try again.");
     } finally {
       setSaving(false);
     }

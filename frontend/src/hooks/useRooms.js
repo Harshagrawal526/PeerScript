@@ -13,8 +13,8 @@ export const useRooms = () => {
 
     const fetchRooms = async () => {
       try {
-        const { ok, data } = await api.get("/api/rooms");
-        if (ok && !cancelled) setRooms(data.rooms);
+        const { data } = await api.get("/api/rooms");
+        if (!cancelled) setRooms(data.rooms);
       } catch (error) {
         console.error("Fetch rooms error:", error);
       } finally {
@@ -30,31 +30,28 @@ export const useRooms = () => {
   }, []);
 
   const createRoom = useCallback(async (name) => {
-    const { ok, data } = await api.post("/api/rooms", {
+    const { data } = await api.post("/api/rooms", {
       name: name,
     });
-    return ok ? data.room : null;
+    return data.room;
   }, []);
 
   // Functional form: two writes resolving close together would otherwise both
   // start from the list as it was, and the slower one would undo the other.
   const deleteRoom = useCallback(async (roomId) => {
-    const { ok } = await api.delete(`/api/rooms/${roomId}`);
-    if (ok)
-      setRooms((previous) => previous.filter((room) => room._id !== roomId));
-    return ok;
+    await api.delete(`/api/rooms/${roomId}`);
+    setRooms((previous) => previous.filter((room) => room._id !== roomId));
+    return true;
   }, []);
 
   const renameRoom = useCallback(async (roomId, name) => {
-    const { ok, data } = await api.put(`/api/rooms/${roomId}`, { name });
-    if (ok) {
-      setRooms((previous) =>
-        previous.map((room) =>
-          room._id === roomId ? { ...room, name: data.room.name } : room,
-        ),
-      );
-    }
-    return ok;
+    const { data } = await api.put(`/api/rooms/${roomId}`, { name });
+    setRooms((previous) =>
+      previous.map((room) =>
+        room._id === roomId ? { ...room, name: data.room.name } : room,
+      ),
+    );
+    return true;
   }, []);
 
   return { rooms, loading, createRoom, deleteRoom, renameRoom };

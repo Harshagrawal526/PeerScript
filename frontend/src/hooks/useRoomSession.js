@@ -14,8 +14,8 @@ export const useRoomSession = (socket, roomId) => {
 
     const fetchRoomDetails = async () => {
       try {
-        const { ok, data } = await api.get(`/api/rooms/${roomId}`);
-        if (ok) setRoomName(data.room.name);
+        const { data } = await api.get(`/api/rooms/${roomId}`);
+        setRoomName(data.room.name);
       } catch (error) {
         console.error("Fetch room error:", error);
       }
