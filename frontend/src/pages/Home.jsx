@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
-import Button from "../components/ui/Button";
 import { extractRoomIdFromInput } from "../utils/roomUtils";
 import htmlImg from "../assets/html.png";
 import cssImg from "../assets/css.png";
@@ -106,131 +105,54 @@ function Home() {
           </div>
         </section>
 
-        {/* Scratchpad CTA */}
-        <section className="mb-6 max-w-lg w-full">
-          <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl px-6 py-4 flex items-center justify-between shadow-sm">
-            <div>
-              <p className="font-semibold text-green-900">
-                🧪 Just want to experiment?
-              </p>
-              <p className="text-sm text-green-700">
-                Use Scratchpad — no account needed, saved locally in your
-                browser.
-              </p>
-            </div>
-            <a
-              href="/scratchpad"
-              className="ml-4 shrink-0 bg-green-600 hover:bg-green-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors"
-            >
-              Open Scratchpad
-            </a>
-          </div>
-        </section>
-
-        {/* Room Actions */}
-        <section className="bg-gradient-to-br from-white via-blue-50 to-purple-50 backdrop-blur-sm rounded-2xl shadow-2xl border border-blue-200 p-8 md:p-12 max-w-lg w-full mb-16 transform hover:scale-105 transition-all duration-300">
-          <h2 className="text-3xl font-bold text-center mb-8 text-gray-900">
-            Get Started
-          </h2>
-
-          <div className="space-y-6">
-            {isAuthenticated ? (
-              <>
-                {/* Go to Dashboard */}
-                <div>
-                  <Button
-                    onClick={() => navigate("/dashboard")}
-                    variant="success"
-                    size="lg"
-                    className="w-full text-lg shadow-lg hover:shadow-xl"
-                  >
-                    📊 Go to Dashboard
-                  </Button>
-                  <p className="text-sm text-gray-600 text-center mt-2">
-                    Manage your rooms and projects
-                  </p>
-                </div>
-
-                <div className="relative">
-                  <div className="absolute inset-0 flex items-center">
-                    <div className="w-full border-t border-gray-300"></div>
-                  </div>
-                  <div className="relative flex justify-center text-sm">
-                    <span className="px-4 bg-white text-gray-500">or</span>
-                  </div>
-                </div>
-
-                {/* Quick Start New Room */}
-                <div>
-                  <Button
-                    onClick={quickCreateRoom}
-                    variant="primary"
-                    size="lg"
-                    className="w-full text-lg shadow-lg hover:shadow-xl"
-                  >
-                    🚀 Quick Start - New Room
-                  </Button>
-                  <p className="text-sm text-gray-600 text-center mt-2">
-                    Start coding immediately
-                  </p>
-                </div>
-              </>
-            ) : (
-              <>
-                {/* Create New Room for Non-authenticated */}
-                <div>
-                  <Button
-                    onClick={quickCreateRoom}
-                    variant="success"
-                    size="lg"
-                    className="w-full text-lg shadow-lg hover:shadow-xl"
-                  >
-                    ✨ Create New Room
-                  </Button>
-                  <p className="text-sm text-gray-600 text-center mt-2">
-                    Sign in to start collaborating
-                  </p>
-                </div>
-              </>
+        {/* Join a room */}
+        <section className="mx-auto mb-16 grid max-w-6xl items-center gap-8 border-y border-[#dce5e7] py-10 md:grid-cols-2">
+          <div>
+            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#237c78]">
+              Pick up where you left off
+            </p>
+            <h2 className="mb-3 text-2xl font-bold tracking-tight text-[#172a32]">
+              Have a room link?
+            </h2>
+            <p className="max-w-md text-sm leading-6 text-[#60727a]">
+              Enter the room ID or paste the full link to join your team.
+            </p>
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => navigate("/dashboard")}
+                className="mt-4 text-sm font-semibold text-[#237c78] hover:text-[#172a32]"
+              >
+                Go to your dashboard <span aria-hidden="true">↗</span>
+              </button>
             )}
-
-            <div className="relative">
-              <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-300"></div>
-              </div>
-              <div className="relative flex justify-center text-sm">
-                <span className="px-4 bg-white text-gray-500">or</span>
-              </div>
-            </div>
-
-            {/* Join Existing Room */}
-            <div>
-              <p className="text-lg font-semibold text-center mb-4 text-gray-900">
-                Join Existing Room
-              </p>
-              <div className="flex gap-2">
-                <input
-                  type="text"
-                  placeholder="Room ID or URL"
-                  value={roomId}
-                  onChange={(e) => setRoomId(e.target.value)}
-                  onKeyPress={(e) => e.key === "Enter" && joinRoom()}
-                  className="flex-1 px-4 py-3 border-2 border-blue-200 bg-white text-gray-900 placeholder-gray-500 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-                />
-                <Button
-                  onClick={joinRoom}
-                  variant="primary"
-                  size="lg"
-                  className="shadow-lg"
-                >
-                  Join
-                </Button>
-              </div>
-              <p className="text-xs text-gray-500 text-center mt-2">
-                Paste room ID or full URL
-              </p>
-            </div>
           </div>
+
+          <form
+            className="flex w-full gap-2"
+            onSubmit={(event) => {
+              event.preventDefault();
+              joinRoom();
+            }}
+          >
+            <label className="sr-only" htmlFor="room-link">
+              Room ID or URL
+            </label>
+            <input
+              id="room-link"
+              type="text"
+              placeholder="Paste room ID or URL"
+              value={roomId}
+              onChange={(event) => setRoomId(event.target.value)}
+              className="min-w-0 flex-1 rounded-lg border border-[#d2e0df] bg-white px-4 py-3 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none"
+            />
+            <button
+              type="submit"
+              className="rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
+            >
+              Join room
+            </button>
+          </form>
         </section>
 
         {/* Features Grid */}
