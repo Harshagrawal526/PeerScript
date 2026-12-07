@@ -30,7 +30,7 @@ const Header = () => {
         key={to}
         to={to}
         onClick={mobile ? closeMobileMenu : undefined}
-        className="rounded-md px-3 py-2.5 text-sm font-medium text-[#60727a] transition-colors hover:bg-[#f0f5f4] hover:text-[#172a32]"
+        className="rounded-md px-3 py-2 text-sm font-medium text-[#c4d3d2] transition-colors hover:bg-[#223941] hover:text-white"
       >
         {label}
       </Link>
@@ -44,17 +44,17 @@ const Header = () => {
         <div
           className={
             mobile
-              ? "flex items-center justify-between gap-3 border-t border-[#dce5e7] px-3 pt-4"
+              ? "flex items-center justify-between gap-3 border-t border-[#38515a] px-3 pt-4"
               : "flex items-center gap-3"
           }
         >
-          <span className="max-w-40 truncate text-sm text-[#60727a]">
+          <span className="max-w-40 truncate text-sm text-[#c4d3d2]">
             {user?.username}
           </span>
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-md bg-[#172a32] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
+            className="rounded-md border border-[#38515a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#223941]"
           >
             Log out
           </button>
@@ -66,21 +66,21 @@ const Header = () => {
       <div
         className={
           mobile
-            ? "flex items-center gap-2 border-t border-[#dce5e7] px-3 pt-4"
+            ? "flex items-center gap-2 border-t border-[#38515a] px-3 pt-4"
             : "flex items-center gap-2"
         }
       >
         <Link
           to="/login"
           onClick={mobile ? closeMobileMenu : undefined}
-          className="rounded-md px-3 py-2 text-sm font-medium text-[#60727a] transition-colors hover:text-[#172a32]"
+          className="rounded-md px-3 py-2 text-sm font-medium text-[#c4d3d2] transition-colors hover:text-white"
         >
           Log in
         </Link>
         <Link
           to="/register"
           onClick={mobile ? closeMobileMenu : undefined}
-          className="rounded-md bg-[#172a32] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
+          className="rounded-md bg-[#4cb9b2] px-4 py-2 text-sm font-semibold text-[#172a32] transition-colors hover:bg-[#71c9c4]"
         >
           Get started
         </Link>
@@ -89,22 +89,22 @@ const Header = () => {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#dce5e7] bg-[#fbfcfa]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#263b42] bg-[#172a32]">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
-        <div className="flex min-h-[72px] items-center justify-between gap-4">
+        <div className="flex h-14 items-center justify-between gap-4">
           <Link
             to="/"
-            className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-[#237c78] focus-visible:ring-offset-2"
+            className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-[#4cb9b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#172a32]"
           >
             <img
               src={img}
-              width="36"
-              height="36"
-              className="h-9 w-9 rounded-lg bg-[#172a32] p-1 object-contain"
+              width="32"
+              height="32"
+              className="h-8 w-8 object-contain"
               alt=""
               aria-hidden="true"
             />
-            <span className="text-xl font-bold tracking-tight text-[#172a32]">
+            <span className="text-xl font-bold tracking-tight text-white">
               PeerScript
             </span>
           </Link>
@@ -122,7 +122,7 @@ const Header = () => {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-md text-[#172a32] transition-colors hover:bg-[#f0f5f4] focus-visible:ring-2 focus-visible:ring-[#237c78] focus-visible:ring-offset-2 md:hidden"
+            className="inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-md text-white transition-colors hover:bg-[#223941] focus-visible:ring-2 focus-visible:ring-[#4cb9b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#172a32] md:hidden"
             aria-label={
               mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
             }
@@ -138,7 +138,7 @@ const Header = () => {
 
         <div
           id="mobile-navigation"
-          className={`${mobileMenuOpen ? "block" : "hidden"} border-t border-[#dce5e7] py-3 md:hidden`}
+          className={`${mobileMenuOpen ? "block" : "hidden"} border-t border-[#38515a] py-3 md:hidden`}
         >
           <nav aria-label="Mobile navigation" className="flex flex-col">
             {renderNavigationLinks(true)}

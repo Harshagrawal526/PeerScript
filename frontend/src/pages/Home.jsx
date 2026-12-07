@@ -53,10 +53,10 @@ function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#fbfcfa]">
+    <div className="min-h-screen flex flex-col bg-[#eaf2ef]">
       <Header />
 
-      <main className="flex-1 px-6 py-12 sm:py-16">
+      <main className="flex-1 bg-gradient-to-b from-[#eaf2ef] via-[#f7f9f7] to-[#edf4f1] px-6 py-12 sm:py-16">
         <section className="mx-auto grid max-w-6xl items-center gap-12 pb-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:pb-12">
           <div className="animate-fade-in">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#237c78]">
@@ -101,7 +101,7 @@ function Home() {
         </section>
 
         {/* Join a room */}
-        <section className="mx-auto mb-16 grid max-w-6xl items-center gap-8 border-y border-[#dce5e7] py-10 md:grid-cols-2">
+        <section className="mx-auto mb-16 grid max-w-6xl items-center gap-8 rounded-2xl border border-[#d5e5df] bg-[#e3efeb] px-6 py-8 md:grid-cols-2 md:px-8 md:py-10">
           <div>
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#237c78]">
               Pick up where you left off
