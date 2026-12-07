@@ -8,6 +8,7 @@ import { extractRoomIdFromInput } from "../utils/roomUtils";
 import htmlImg from "../assets/html.png";
 import cssImg from "../assets/css.png";
 import jsImg from "../assets/js.png";
+import editorImg from "../assets/editor.png";
 import Modal from "../components/ui/Modal";
 import { api } from "../utils/api";
 
@@ -56,30 +57,52 @@ function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#CBF1F5]">
+    <div className="min-h-screen flex flex-col bg-[#fbfcfa]">
       <Header />
 
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-12">
-        {/* Hero Section */}
-        <section className="text-center mb-16 max-w-4xl animate-fade-in">
-          <h1 className="text-6xl md:text-7xl font-bold mb-6 pb-4 text-[#4d989c]">
-            Code Together,
-            <br />
-            Create Together
-          </h1>
-          <p className="text-xl md:text-2xl text-gray-700 mb-8">
-            Real-time collaborative code editor for HTML, CSS, and JavaScript
-          </p>
-          <div className="flex flex-wrap justify-center gap-4">
-            <span className="px-4 py-2 bg-blue-100 text-blue-800 rounded-full text-sm font-medium border border-blue-300 shadow-sm">
-              ⚡ Real-time Sync
-            </span>
-            <span className="px-4 py-2 bg-purple-100 text-purple-800 rounded-full text-sm font-medium border border-purple-300 shadow-sm">
-              👁️ Live Preview
-            </span>
-            <span className="px-4 py-2 bg-green-100 text-green-800 rounded-full text-sm font-medium border border-green-300 shadow-sm">
-              🔗 Easy Sharing
-            </span>
+      <main className="flex-1 px-6 py-12 sm:py-16">
+        <section className="mx-auto grid max-w-6xl items-center gap-12 py-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-12">
+          <div className="animate-fade-in">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#237c78]">
+              A shared space for the web
+            </p>
+            <h1 className="mb-6 text-5xl font-bold leading-[1.04] tracking-tight text-[#172a32] sm:text-6xl">
+              Make the web,
+              <br />
+              together.
+            </h1>
+            <p className="mb-8 max-w-lg text-lg leading-8 text-[#60727a]">
+              A collaborative workspace to write code, see it come to life, and
+              build better ideas with your team.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={quickCreateRoom}
+                className="rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
+              >
+                Create a room <span aria-hidden="true">↗</span>
+              </button>
+              <a
+                href="/scratchpad"
+                className="rounded-lg border border-[#d2e0df] bg-white px-5 py-3 text-sm font-semibold text-[#172a32] transition-colors hover:bg-[#f3f8f7]"
+              >
+                Try the scratchpad
+              </a>
+            </div>
+            <p className="mt-4 text-xs text-[#60727a]">
+              No setup. Just share a room and start creating.
+            </p>
+          </div>
+
+          <div
+            className="overflow-hidden rounded-xl border border-[#d5e0e2] bg-white shadow-[0_22px_55px_rgba(32,61,70,0.10)]"
+          >
+            <img
+              src={editorImg}
+              alt="PeerScript collaborative editor with HTML, CSS, JavaScript, and live preview panes"
+              className="block h-auto w-full"
+            />
           </div>
         </section>
 
