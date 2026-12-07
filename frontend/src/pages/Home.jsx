@@ -155,45 +155,54 @@ function Home() {
           </form>
         </section>
 
-        {/* Features Grid */}
-        <section className="grid md:grid-cols-3 gap-8 max-w-6xl w-full mb-16">
-          {[
-            {
-              icon: "⚡",
-              title: "Real-time Sync",
-              description: "See changes instantly as your team codes together",
-              bgColor: "bg-blue-50",
-              borderColor: "border-blue-200",
-              titleColor: "text-blue-900",
-            },
-            {
-              icon: "👁️",
-              title: "Live Preview",
-              description: "View HTML, CSS, and JavaScript output in real-time",
-              bgColor: "bg-purple-50",
-              borderColor: "border-purple-200",
-              titleColor: "text-purple-900",
-            },
-            {
-              icon: "🔗",
-              title: "Easy Sharing",
-              description: "Share a link - sign in and invite collaborators",
-              bgColor: "bg-green-50",
-              borderColor: "border-green-200",
-              titleColor: "text-green-900",
-            },
-          ].map((feature, index) => (
-            <div
-              key={index}
-              className={`${feature.bgColor} border ${feature.borderColor} rounded-xl p-6 shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition-all duration-300`}
-            >
-              <div className="text-5xl mb-4">{feature.icon}</div>
-              <h3 className={`text-xl font-bold mb-2 ${feature.titleColor}`}>
-                {feature.title}
-              </h3>
-              <p className="text-gray-700">{feature.description}</p>
+        {/* Product features */}
+        <section className="mx-auto mb-20 max-w-6xl">
+          <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#237c78]">
+                Made for building together
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight text-[#172a32] sm:text-4xl">
+                Everything stays in sync.
+              </h2>
             </div>
-          ))}
+            <p className="max-w-md text-sm leading-6 text-[#60727a]">
+              A focused workspace with the essentials for turning an idea into
+              something you can share.
+            </p>
+          </div>
+
+          <div className="grid border-y border-[#dce5e7] md:grid-cols-3 md:divide-x md:divide-[#dce5e7]">
+            <article className="py-6 md:px-6 md:py-7 md:first:pl-0">
+              <p className="mb-5 font-mono text-xs text-[#237c78]">01</p>
+              <h3 className="mb-2 text-lg font-semibold text-[#172a32]">
+                Edit side by side
+              </h3>
+              <p className="max-w-sm text-sm leading-6 text-[#60727a]">
+                See your teammates’ changes as they happen, without refreshes
+                or handoffs.
+              </p>
+            </article>
+            <article className="border-t border-[#dce5e7] py-6 md:border-t-0 md:px-6 md:py-7">
+              <p className="mb-5 font-mono text-xs text-[#237c78]">02</p>
+              <h3 className="mb-2 text-lg font-semibold text-[#172a32]">
+                See it come to life
+              </h3>
+              <p className="max-w-sm text-sm leading-6 text-[#60727a]">
+                Your HTML, CSS, and JavaScript run together in a live preview.
+              </p>
+            </article>
+            <article className="border-t border-[#dce5e7] py-6 md:border-t-0 md:px-6 md:py-7 md:last:pr-0">
+              <p className="mb-5 font-mono text-xs text-[#237c78]">03</p>
+              <h3 className="mb-2 text-lg font-semibold text-[#172a32]">
+                Bring people in
+              </h3>
+              <p className="max-w-sm text-sm leading-6 text-[#60727a]">
+                Share a room link so your collaborators can join the same
+                workspace.
+              </p>
+            </article>
+          </div>
         </section>
 
         {/* Languages Section */}
