@@ -62,7 +62,7 @@ function Home() {
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-12">
         {/* Hero Section */}
         <section className="text-center mb-16 max-w-4xl animate-fade-in">
-          <h1 className="text-6xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <h1 className="text-6xl md:text-7xl font-bold mb-6 pb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
             Code Together,
             <br />
             Create Together
