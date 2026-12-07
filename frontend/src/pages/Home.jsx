@@ -4,9 +4,6 @@ import { useAuth } from "../context/AuthContext";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import { extractRoomIdFromInput } from "../utils/roomUtils";
-import htmlImg from "../assets/html.png";
-import cssImg from "../assets/css.png";
-import jsImg from "../assets/js.png";
 import editorImg from "../assets/editor.png";
 import Modal from "../components/ui/Modal";
 import { api } from "../utils/api";
@@ -94,9 +91,7 @@ function Home() {
             </p>
           </div>
 
-          <div
-            className="overflow-hidden rounded-xl border border-[#d5e0e2] bg-white shadow-[0_22px_55px_rgba(32,61,70,0.10)]"
-          >
+          <div className="overflow-hidden rounded-xl border border-[#d5e0e2] bg-white shadow-[0_22px_55px_rgba(32,61,70,0.10)]">
             <img
               src={editorImg}
               alt="PeerScript collaborative editor with HTML, CSS, JavaScript, and live preview panes"
@@ -156,7 +151,7 @@ function Home() {
         </section>
 
         {/* Product features */}
-        <section className="mx-auto mb-20 max-w-6xl">
+        <section className="mx-auto max-w-6xl">
           <div className="mb-8 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="mb-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#237c78]">
@@ -179,8 +174,8 @@ function Home() {
                 Edit side by side
               </h3>
               <p className="max-w-sm text-sm leading-6 text-[#60727a]">
-                See your teammates’ changes as they happen, without refreshes
-                or handoffs.
+                See your teammates’ changes as they happen, without refreshes or
+                handoffs.
               </p>
             </article>
             <article className="border-t border-[#dce5e7] py-6 md:border-t-0 md:px-6 md:py-7">
@@ -202,36 +197,6 @@ function Home() {
                 workspace.
               </p>
             </article>
-          </div>
-        </section>
-
-        {/* Languages Section */}
-        <section className="bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 border-2 border-blue-200 rounded-2xl p-8 md:p-12 max-w-4xl w-full shadow-2xl">
-          <h2 className="text-3xl font-bold text-center mb-8 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            Supported Languages
-          </h2>
-          <div className="flex justify-around items-center flex-wrap gap-8">
-            {[
-              { img: htmlImg, name: "HTML", color: "text-orange-600" },
-              { img: cssImg, name: "CSS", color: "text-blue-600" },
-              { img: jsImg, name: "JavaScript", color: "text-yellow-600" },
-            ].map((lang, index) => (
-              <div
-                key={index}
-                className="text-center transform hover:scale-110 transition-transform duration-300"
-              >
-                <div className="bg-white p-6 rounded-xl shadow-lg mb-3 border-2 border-blue-200 hover:border-blue-400 transition-colors">
-                  <img
-                    src={lang.img}
-                    alt={lang.name}
-                    className="h-20 w-20 mx-auto object-contain"
-                  />
-                </div>
-                <p className={`text-lg font-semibold ${lang.color}`}>
-                  {lang.name}
-                </p>
-              </div>
-            ))}
           </div>
         </section>
       </main>
