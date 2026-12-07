@@ -21,7 +21,11 @@ const Header = () => {
           to="/"
           className="flex items-center gap-3 hover:scale-105 transition-all duration-300"
         >
-          <img src={img} className="h-10 w-10" alt="PeerScript Logo" />
+          <img
+            src={img}
+            className="w-10 bg-[#0b2728] py-2.5 px-1 rounded-lg"
+            alt="PeerScript Logo"
+          />
           <span className="text-2xl font-bold text-[#0b2728]">PeerScript</span>
         </Link>
 

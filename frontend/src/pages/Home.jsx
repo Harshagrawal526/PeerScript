@@ -56,13 +56,13 @@ function Home() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100">
-      <Header/>
+    <div className="min-h-screen flex flex-col bg-[#CBF1F5]">
+      <Header />
 
       <main className="flex-1 flex flex-col items-center justify-center px-6 py-12">
         {/* Hero Section */}
         <section className="text-center mb-16 max-w-4xl animate-fade-in">
-          <h1 className="text-6xl md:text-7xl font-bold mb-6 pb-4 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+          <h1 className="text-6xl md:text-7xl font-bold mb-6 pb-4 text-[#4d989c]">
             Code Together,
             <br />
             Create Together
@@ -87,8 +87,13 @@ function Home() {
         <section className="mb-6 max-w-lg w-full">
           <div className="bg-gradient-to-r from-green-50 to-emerald-50 border border-green-200 rounded-xl px-6 py-4 flex items-center justify-between shadow-sm">
             <div>
-              <p className="font-semibold text-green-900">🧪 Just want to experiment?</p>
-              <p className="text-sm text-green-700">Use Scratchpad — no account needed, saved locally in your browser.</p>
+              <p className="font-semibold text-green-900">
+                🧪 Just want to experiment?
+              </p>
+              <p className="text-sm text-green-700">
+                Use Scratchpad — no account needed, saved locally in your
+                browser.
+              </p>
             </div>
             <a
               href="/scratchpad"
