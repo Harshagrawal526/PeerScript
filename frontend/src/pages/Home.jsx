@@ -210,23 +210,27 @@ function Home() {
           setShowQuickCreateModal(false);
           setQuickRoomName("");
         }}
-        title="Quick Start - New Room"
+        title="Create a room"
       >
         <form onSubmit={handleQuickCreate} className="space-y-4">
           <div>
-            <label className="block text-gray-700 font-semibold mb-2">
-              Room Name (Optional)
+            <label
+              htmlFor="quick-room-name"
+              className="mb-2 block text-sm font-semibold text-[#172a32]"
+            >
+              Room name <span className="font-normal text-[#60727a]">(optional)</span>
             </label>
             <input
+              id="quick-room-name"
               type="text"
               value={quickRoomName}
               onChange={(e) => setQuickRoomName(e.target.value)}
               placeholder="Leave empty for auto-numbering"
               maxLength={50}
-              className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full rounded-lg border border-[#d2e0df] bg-white px-3 py-2.5 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/25"
               autoFocus
             />
-            <p className="text-xs text-gray-500 mt-1">
+            <p className="mt-2 text-xs text-[#60727a]">
               Leave empty for &quot;Untitled Project N&quot;
             </p>
           </div>
@@ -238,14 +242,14 @@ function Home() {
                 setShowQuickCreateModal(false);
                 setQuickRoomName("");
               }}
-              className="flex-1 bg-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-400 transition-colors cursor-pointer"
+              className="flex-1 rounded-lg border border-[#d2e0df] bg-white px-4 py-2.5 text-sm font-medium text-[#172a32] transition-colors hover:bg-[#f0f5f4] focus-visible:ring-2 focus-visible:ring-[#237c78] focus-visible:ring-offset-2"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={creatingQuick}
-              className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 rounded-lg hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+              className="flex-1 rounded-lg bg-[#172a32] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[#237c78] focus-visible:ring-offset-2"
             >
               {creatingQuick ? "Creating..." : "Create"}
             </button>
