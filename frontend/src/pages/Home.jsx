@@ -57,7 +57,7 @@ function Home() {
       <Header />
 
       <main className="flex-1 px-6 py-12 sm:py-16">
-        <section className="mx-auto grid max-w-6xl items-center gap-12 py-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:py-12">
+        <section className="mx-auto grid max-w-6xl items-center gap-12 pb-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:pb-12">
           <div className="animate-fade-in">
             <p className="mb-5 text-xs font-semibold uppercase tracking-[0.18em] text-[#237c78]">
               A shared space for the web
@@ -77,7 +77,7 @@ function Home() {
                 onClick={quickCreateRoom}
                 className="rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
               >
-                Create a room <span aria-hidden="true">↗</span>
+                Create a room <span aria-hidden="true">→</span>
               </button>
               <a
                 href="/scratchpad"
