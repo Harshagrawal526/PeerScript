@@ -19,7 +19,9 @@ const request = async (path, { method, body } = {}) => {
   }
 
   if (!response.ok) {
-    throw new Error(data?.message || `Request failed with status ${response.status}`);
+    throw new Error(
+      data?.message || `Request failed with status ${response.status}`,
+    );
   }
 
   return { data };

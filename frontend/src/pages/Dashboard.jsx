@@ -174,14 +174,9 @@ function Dashboard() {
             </button>
           </section>
 
-          <section
-            className="overflow-hidden rounded-xl border border-[#d5e2dd] bg-[#fbfcfa] shadow-[0_14px_40px_rgba(23,42,50,0.05)]"
-          >
+          <section className="overflow-hidden rounded-xl border border-[#d5e2dd] bg-[#fbfcfa] shadow-[0_14px_40px_rgba(23,42,50,0.05)]">
             {loading ? (
-              <div
-                className="divide-y divide-[#e4ebe7]"
-                role="status"
-              >
+              <div className="divide-y divide-[#e4ebe7]" role="status">
                 <span className="sr-only">Loading rooms</span>
                 {[1, 2, 3].map((item) => (
                   <div
@@ -240,7 +235,8 @@ function Dashboard() {
                   <div>
                     <h2 className="font-semibold text-[#172a32]">All rooms</h2>
                     <p className="mt-0.5 text-xs text-[#718186]">
-                      {rooms.length} {rooms.length === 1 ? "workspace" : "workspaces"}
+                      {rooms.length}{" "}
+                      {rooms.length === 1 ? "workspace" : "workspaces"}
                     </p>
                   </div>
 
@@ -274,7 +270,9 @@ function Dashboard() {
                       role="group"
                       className="flex rounded-md border border-[#d5e2dd] bg-[#f2f6f3] p-1"
                     >
-                      <span className="sr-only">Filter rooms by visibility</span>
+                      <span className="sr-only">
+                        Filter rooms by visibility
+                      </span>
                       {[
                         ["all", "All"],
                         ["private", "Private"],
@@ -399,7 +397,10 @@ function Dashboard() {
                             title="Delete room"
                             className="grid h-9 w-9 place-items-center rounded-md text-[#9a5a50] transition-colors hover:bg-[#fbefed] hover:text-[#8c352b]"
                           >
-                            <FontAwesomeIcon icon={faTrash} aria-hidden="true" />
+                            <FontAwesomeIcon
+                              icon={faTrash}
+                              aria-hidden="true"
+                            />
                           </button>
                         </div>
                       </li>

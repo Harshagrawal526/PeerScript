@@ -104,9 +104,9 @@ function About() {
             </h2>
             <p className="max-w-3xl text-sm leading-7 text-[#53656b] sm:text-base">
               Front-end collaboration can scatter code, preview, and discussion
-              across different tools. PeerScript keeps those parts together in
-              a room, so a team can move from a rough idea to a working
-              prototype without losing the thread.
+              across different tools. PeerScript keeps those parts together in a
+              room, so a team can move from a rough idea to a working prototype
+              without losing the thread.
             </p>
           </section>
 

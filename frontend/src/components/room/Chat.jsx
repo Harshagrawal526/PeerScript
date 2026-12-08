@@ -140,135 +140,140 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
         {!isUsernameSet ? (
           <div className="flex flex-1 items-center justify-center p-6">
             <form onSubmit={handleSetUsername} className="w-full">
-            <label
-              htmlFor="chat-username"
-              className="mb-2 block text-sm font-semibold text-[#172a32]"
-            >
-              {isAuthenticated
-                ? "Setting up your chat..."
-                : "Enter your name to start chatting:"}
-            </label>
+              <label
+                htmlFor="chat-username"
+                className="mb-2 block text-sm font-semibold text-[#172a32]"
+              >
+                {isAuthenticated
+                  ? "Setting up your chat..."
+                  : "Enter your name to start chatting:"}
+              </label>
 
-            {!isAuthenticated && (
-              <>
-                <input
-                  id="chat-username"
-                  type="text"
-                  value={username}
-                  onChange={(e) => changeUsername(e.target.value)}
-                  placeholder="Your name"
-                  maxLength={20}
-                  className="mb-3 w-full rounded-lg border border-[#c9dbd5] bg-white px-3 py-2.5 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/20"
-                  autoFocus
-                />
-                {usernameError && (
-                  <p className="mb-3 text-sm text-[#8c352b]">{usernameError}</p>
-                )}
-                <button
-                  type="submit"
-                  className="w-full rounded-lg bg-[#172a32] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
-                >
-                  Join Chat
-                </button>
-              </>
-            )}
+              {!isAuthenticated && (
+                <>
+                  <input
+                    id="chat-username"
+                    type="text"
+                    value={username}
+                    onChange={(e) => changeUsername(e.target.value)}
+                    placeholder="Your name"
+                    maxLength={20}
+                    className="mb-3 w-full rounded-lg border border-[#c9dbd5] bg-white px-3 py-2.5 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/20"
+                    autoFocus
+                  />
+                  {usernameError && (
+                    <p className="mb-3 text-sm text-[#8c352b]">
+                      {usernameError}
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    className="w-full rounded-lg bg-[#172a32] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
+                  >
+                    Join Chat
+                  </button>
+                </>
+              )}
 
-            {isAuthenticated && (
-              <div className="text-center">
-                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#d5e5df] border-t-[#237c78]" />
-                <p className="text-sm text-[#60727a]">Please wait…</p>
-              </div>
-            )}
+              {isAuthenticated && (
+                <div className="text-center">
+                  <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#d5e5df] border-t-[#237c78]" />
+                  <p className="text-sm text-[#60727a]">Please wait…</p>
+                </div>
+              )}
             </form>
           </div>
         ) : (
           <>
-          {/* Messages */}
-          <div className="flex-1 space-y-3 overflow-y-auto bg-[#eef4f1] p-4">
-            {isAuthenticated && (
-              <div className="mb-2 rounded-lg border border-[#d5e5df] bg-white px-3 py-2.5 text-center text-xs text-[#60727a]">
-                Chatting as <strong className="text-[#172a32]">{username}</strong>
-              </div>
-            )}
+            {/* Messages */}
+            <div className="flex-1 space-y-3 overflow-y-auto bg-[#eef4f1] p-4">
+              {isAuthenticated && (
+                <div className="mb-2 rounded-lg border border-[#d5e5df] bg-white px-3 py-2.5 text-center text-xs text-[#60727a]">
+                  Chatting as{" "}
+                  <strong className="text-[#172a32]">{username}</strong>
+                </div>
+              )}
 
-            {messages.length === 0 ? (
-              <div className="mt-12 text-center text-[#718186]">
-                <p className="text-sm font-medium text-[#53656b]">No messages yet</p>
-                <p className="mt-1 text-xs">Start the conversation here.</p>
-              </div>
-            ) : (
-              messages.map((msg, index) => (
-                <div key={index}>
-                  {msg.type === "system" ? (
-                    <div className="my-2 text-center text-xs italic text-[#718186]">
-                      {msg.message}
-                    </div>
-                  ) : (
-                    <div
-                      className={`flex flex-col ${msg.isOwn ? "items-end" : "items-start"}`}
-                    >
+              {messages.length === 0 ? (
+                <div className="mt-12 text-center text-[#718186]">
+                  <p className="text-sm font-medium text-[#53656b]">
+                    No messages yet
+                  </p>
+                  <p className="mt-1 text-xs">Start the conversation here.</p>
+                </div>
+              ) : (
+                messages.map((msg, index) => (
+                  <div key={index}>
+                    {msg.type === "system" ? (
+                      <div className="my-2 text-center text-xs italic text-[#718186]">
+                        {msg.message}
+                      </div>
+                    ) : (
                       <div
-                        className={`max-w-[75%] rounded-lg px-3 py-2 ${
-                          msg.isOwn
-                            ? "bg-[#237c78] text-white"
-                            : "border border-[#dce6e1] bg-white text-[#23343a]"
-                        }`}
+                        className={`flex flex-col ${msg.isOwn ? "items-end" : "items-start"}`}
                       >
-                        <p
-                          className={`text-xs font-semibold mb-1 ${
-                            msg.isOwn ? "text-[#d6f2ee]" : "text-[#237c78]"
+                        <div
+                          className={`max-w-[75%] rounded-lg px-3 py-2 ${
+                            msg.isOwn
+                              ? "bg-[#237c78] text-white"
+                              : "border border-[#dce6e1] bg-white text-[#23343a]"
                           }`}
                         >
-                          {msg.username}
-                        </p>
-                        <p className="text-sm break-words whitespace-pre-wrap">
-                          {msg.message}
-                        </p>
+                          <p
+                            className={`text-xs font-semibold mb-1 ${
+                              msg.isOwn ? "text-[#d6f2ee]" : "text-[#237c78]"
+                            }`}
+                          >
+                            {msg.username}
+                          </p>
+                          <p className="text-sm break-words whitespace-pre-wrap">
+                            {msg.message}
+                          </p>
+                        </div>
+                        <span className="mt-1 text-[11px] text-[#849395]">
+                          {formatTime(msg.timestamp)}
+                        </span>
                       </div>
-                      <span className="mt-1 text-[11px] text-[#849395]">
-                        {formatTime(msg.timestamp)}
-                      </span>
-                    </div>
-                  )}
-                </div>
-              ))
-            )}
-            <div ref={messagesEndRef} />
-          </div>
-
-          {/* Input */}
-          <form
-            onSubmit={handleSendMessage}
-            className="border-t border-[#dce6e1] bg-white p-4"
-          >
-            <div className="flex flex-col gap-2">
-              <label htmlFor="room-chat-message" className="sr-only">
-                Chat message
-              </label>
-              <textarea
-                ref={textareaRef}
-                id="room-chat-message"
-                value={newMessage}
-                onChange={(e) => setNewMessage(e.target.value)}
-                onKeyDown={handleKeyDown}
-                placeholder="Type a message... (Shift+Enter for new line)"
-                className="w-full resize-none rounded-lg border border-[#c9dbd5] px-3 py-2.5 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/20"
-                maxLength={500}
-                rows={1}
-                style={{ minHeight: "40px", maxHeight: "240px" }}
-              />
-              <button
-                type="submit"
-                disabled={!newMessage.trim()}
-                className="w-full rounded-lg bg-[#172a32] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-not-allowed disabled:bg-[#c8d3d0]"
-              >
-                Send
-              </button>
+                    )}
+                  </div>
+                ))
+              )}
+              <div ref={messagesEndRef} />
             </div>
-          </form>
+
+            {/* Input */}
+            <form
+              onSubmit={handleSendMessage}
+              className="border-t border-[#dce6e1] bg-white p-4"
+            >
+              <div className="flex flex-col gap-2">
+                <label htmlFor="room-chat-message" className="sr-only">
+                  Chat message
+                </label>
+                <textarea
+                  ref={textareaRef}
+                  id="room-chat-message"
+                  value={newMessage}
+                  onChange={(e) => setNewMessage(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Type a message... (Shift+Enter for new line)"
+                  className="w-full resize-none rounded-lg border border-[#c9dbd5] px-3 py-2.5 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/20"
+                  maxLength={500}
+                  rows={1}
+                  style={{ minHeight: "40px", maxHeight: "240px" }}
+                />
+                <button
+                  type="submit"
+                  disabled={!newMessage.trim()}
+                  className="w-full rounded-lg bg-[#172a32] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-not-allowed disabled:bg-[#c8d3d0]"
+                >
+                  Send
+                </button>
+              </div>
+            </form>
           </>
         )}
-        </div>
+      </div>
     </>
   );
 };

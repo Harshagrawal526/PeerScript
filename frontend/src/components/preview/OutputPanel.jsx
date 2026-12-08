@@ -47,9 +47,7 @@ export default function OutputPanel({
 
       {/* Both panes stay mounted: unmounting the iframe would reload the
           preview and re-run the room's code every time the tab changes. */}
-      <div
-        className="relative min-h-0 flex-1 overflow-hidden bg-[#eaf2ef]"
-      >
+      <div className="relative min-h-0 flex-1 overflow-hidden bg-[#eaf2ef]">
         <iframe
           ref={iframeRef}
           srcDoc={srcDoc}

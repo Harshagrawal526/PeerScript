@@ -108,9 +108,7 @@ const Header = () => {
             </span>
           </Link>
 
-          <nav
-            className="hidden items-center gap-1 md:flex"
-          >
+          <nav className="hidden items-center gap-1 md:flex">
             {renderNavigationLinks()}
           </nav>
 
@@ -126,7 +124,9 @@ const Header = () => {
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
             <span className="sr-only">
-              {mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+              {mobileMenuOpen
+                ? "Close navigation menu"
+                : "Open navigation menu"}
             </span>
             <span className="h-0.5 w-5 rounded bg-current" />
             <span className="h-0.5 w-5 rounded bg-current" />
@@ -138,9 +138,7 @@ const Header = () => {
           id="mobile-navigation"
           className={`${mobileMenuOpen ? "block" : "hidden"} border-t border-[#38515a] py-3 md:hidden`}
         >
-          <nav className="flex flex-col">
-            {renderNavigationLinks(true)}
-          </nav>
+          <nav className="flex flex-col">{renderNavigationLinks(true)}</nav>
           <div className="mt-3">{renderAuthActions(true)}</div>
         </div>
       </div>

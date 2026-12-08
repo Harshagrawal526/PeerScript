@@ -16,9 +16,7 @@ const MENU_ITEM =
 
 const confirmed = (active) =>
   `${ACTION_BUTTON} ${
-    active
-      ? "bg-[#4cb9b2] text-[#172a32]"
-      : "text-[#d7e5e3] hover:bg-[#223941]"
+    active ? "bg-[#4cb9b2] text-[#172a32]" : "text-[#d7e5e3] hover:bg-[#223941]"
   }`;
 
 export default function EditorToolbar({

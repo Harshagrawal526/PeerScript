@@ -65,5 +65,13 @@ export const useRooms = () => {
     return true;
   }, []);
 
-  return { rooms, loading, loadError, reload, createRoom, deleteRoom, renameRoom };
+  return {
+    rooms,
+    loading,
+    loadError,
+    reload,
+    createRoom,
+    deleteRoom,
+    renameRoom,
+  };
 };

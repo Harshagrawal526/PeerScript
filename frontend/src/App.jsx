@@ -20,14 +20,8 @@ const Loader = () => (
   >
     <div className="flex flex-col items-center text-center">
       <div className="relative grid h-16 w-16 place-items-center">
-        <span
-          className="absolute inset-0 animate-spin rounded-full border-2 border-[#c9dbd5] border-t-[#237c78]"
-        />
-        <img
-          src={logo}
-          alt=""
-          className="h-8 w-8 object-contain"
-        />
+        <span className="absolute inset-0 animate-spin rounded-full border-2 border-[#c9dbd5] border-t-[#237c78]" />
+        <img src={logo} alt="" className="h-8 w-8 object-contain" />
       </div>
       <p className="mt-5 text-sm font-semibold tracking-tight text-[#172a32]">
         PeerScript

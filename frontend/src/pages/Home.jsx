@@ -218,7 +218,8 @@ function Home() {
               htmlFor="quick-room-name"
               className="mb-2 block text-sm font-semibold text-[#172a32]"
             >
-              Room name <span className="font-normal text-[#60727a]">(optional)</span>
+              Room name{" "}
+              <span className="font-normal text-[#60727a]">(optional)</span>
             </label>
             <input
               id="quick-room-name"

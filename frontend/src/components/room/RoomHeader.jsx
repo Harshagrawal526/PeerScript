@@ -56,7 +56,10 @@ const RoomHeader = ({
   const showNotification = (message, type = "info") => {
     setNotification({ message, type });
     clearTimeout(notificationTimerRef.current);
-    notificationTimerRef.current = setTimeout(() => setNotification(null), 3000);
+    notificationTimerRef.current = setTimeout(
+      () => setNotification(null),
+      3000,
+    );
   };
 
   const handleCopyLink = async () => {
@@ -73,10 +76,7 @@ const RoomHeader = ({
 
   const handleExport = () => {
     const result = exportAsHTML(html, css, js);
-    showNotification(
-      result.message,
-      result.success ? "success" : "error",
-    );
+    showNotification(result.message, result.success ? "success" : "error");
   };
 
   const handleMenuAction = (action) => {
@@ -111,16 +111,15 @@ const RoomHeader = ({
       >
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
           <div className="flex shrink-0 items-center gap-2">
-            <img
-              src={logo}
-              alt=""
-              className="h-8 w-8 object-contain"
-            />
+            <img src={logo} alt="" className="h-8 w-8 object-contain" />
             <span className="hidden text-sm font-bold tracking-tight sm:inline">
               PeerScript
             </span>
           </div>
-          <span aria-hidden="true" className="hidden h-6 w-px bg-[#38515a] sm:block" />
+          <span
+            aria-hidden="true"
+            className="hidden h-6 w-px bg-[#38515a] sm:block"
+          />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-white">
               {roomName || "Untitled Project"}
@@ -149,8 +148,13 @@ const RoomHeader = ({
             className={`${actionButtonClass} ${copied ? "text-[#71c9c4]" : ""}`}
             title={copied ? "Room link copied" : "Copy room link"}
           >
-            <FontAwesomeIcon icon={copied ? faCheck : faCopy} aria-hidden="true" />
-            <span className="hidden lg:inline">{copied ? "Copied" : "Share"}</span>
+            <FontAwesomeIcon
+              icon={copied ? faCheck : faCopy}
+              aria-hidden="true"
+            />
+            <span className="hidden lg:inline">
+              {copied ? "Copied" : "Share"}
+            </span>
           </button>
           <button
             type="button"
@@ -189,7 +193,10 @@ const RoomHeader = ({
                   onClick={() => handleMenuAction(handleExport)}
                   className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm hover:bg-[#edf4f1] md:hidden"
                 >
-                  <FontAwesomeIcon icon={faDownload} className="w-4 text-[#237c78]" />
+                  <FontAwesomeIcon
+                    icon={faDownload}
+                    className="w-4 text-[#237c78]"
+                  />
                   Export project
                 </button>
                 <button
@@ -205,7 +212,10 @@ const RoomHeader = ({
                   onClick={() => handleMenuAction(onLeaveRoom)}
                   className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-left text-sm text-[#8c514a] hover:bg-[#fbefed]"
                 >
-                  <FontAwesomeIcon icon={faArrowRightFromBracket} className="w-4" />
+                  <FontAwesomeIcon
+                    icon={faArrowRightFromBracket}
+                    className="w-4"
+                  />
                   Leave room
                 </button>
               </div>
