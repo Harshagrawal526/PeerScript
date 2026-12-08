@@ -8,6 +8,10 @@ function Register() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { register } = useAuth();
+  const nextPath = searchParams.get("next");
+  const loginPath = nextPath
+    ? `/login?next=${encodeURIComponent(nextPath)}`
+    : "/login";
 
   const [formData, setFormData] = useState({
     username: "",
@@ -44,8 +48,7 @@ function Register() {
     );
 
     if (result.success) {
-      const next = searchParams.get("next");
-      navigate(next || "/");
+      navigate(nextPath || "/");
     } else {
       setError(result.message);
     }
@@ -54,113 +57,128 @@ function Register() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-blue-100 via-purple-100 to-pink-100">
+    <div className="flex min-h-screen flex-col bg-[#eaf2ef]">
       <Header />
 
-      <main className="flex-1 flex items-center justify-center px-6 py-12">
-        <div className="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md border border-blue-200">
-          <h1 className="text-3xl font-bold text-center mb-2 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-            Create Account
+      <main className="flex flex-1 items-center justify-center bg-gradient-to-b from-[#eaf2ef] via-[#f7f9f7] to-[#edf4f1] px-6 py-12 sm:py-16">
+        <section className="w-full max-w-md rounded-2xl border border-[#d5e5df] bg-[#f7f9f7] p-6 shadow-[0_18px_48px_rgba(23,42,50,0.08)] sm:p-8">
+          <h1 className="mb-7 text-2xl font-bold tracking-tight text-[#172a32]">
+            Create account
           </h1>
-          <p className="text-center text-gray-600 mb-6">
-            Join PeerScript today
-          </p>
 
           {error && (
-            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+            <div
+              role="alert"
+              className="mb-5 rounded-lg border border-[#e7b9b1] bg-[#fbefed] px-4 py-3 text-sm text-[#8c352b]"
+            >
               {error}
             </div>
           )}
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-gray-700 font-semibold mb-2">
+              <label
+                htmlFor="register-username"
+                className="mb-2 block text-sm font-semibold text-[#172a32]"
+              >
                 Username
               </label>
               <input
+                id="register-username"
                 type="text"
                 name="username"
+                autoComplete="username"
                 value={formData.username}
                 onChange={handleChange}
                 required
                 minLength={3}
                 maxLength={20}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-                placeholder="johndoe"
+                className="w-full rounded-lg border border-[#c9dbd5] bg-white px-3 py-3 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/25"
+                placeholder="Choose a username"
               />
             </div>
 
             <div>
-              <label className="block text-gray-700 font-semibold mb-2">
+              <label
+                htmlFor="register-email"
+                className="mb-2 block text-sm font-semibold text-[#172a32]"
+              >
                 Email
               </label>
               <input
+                id="register-email"
                 type="email"
                 name="email"
+                autoComplete="email"
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-                placeholder="your@email.com"
+                className="w-full rounded-lg border border-[#c9dbd5] bg-white px-3 py-3 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/25"
+                placeholder="you@example.com"
               />
             </div>
 
             <div>
-              <label className="block text-gray-700 font-semibold mb-2">
+              <label
+                htmlFor="register-password"
+                className="mb-2 block text-sm font-semibold text-[#172a32]"
+              >
                 Password
               </label>
               <input
+                id="register-password"
                 type="password"
                 name="password"
+                autoComplete="new-password"
                 value={formData.password}
                 onChange={handleChange}
                 required
                 minLength={6}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-                placeholder="••••••••"
+                className="w-full rounded-lg border border-[#c9dbd5] bg-white px-3 py-3 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/25"
+                placeholder="At least 6 characters"
               />
-              <p className="text-xs text-gray-500 mt-1">
-                At least 6 characters
-              </p>
             </div>
 
             <div>
-              <label className="block text-gray-700 font-semibold mb-2">
-                Confirm Password
+              <label
+                htmlFor="register-confirm-password"
+                className="mb-2 block text-sm font-semibold text-[#172a32]"
+              >
+                Confirm password
               </label>
               <input
+                id="register-confirm-password"
                 type="password"
                 name="confirmPassword"
+                autoComplete="new-password"
                 value={formData.confirmPassword}
                 onChange={handleChange}
                 required
                 minLength={6}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 transition-colors"
-                placeholder="••••••••"
+                className="w-full rounded-lg border border-[#c9dbd5] bg-white px-3 py-3 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/25"
+                placeholder="Re-enter your password"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-semibold hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-lg cursor-pointer"
+              className="w-full rounded-lg bg-[#172a32] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-[#237c78] focus-visible:ring-offset-2"
             >
-              {loading ? "Creating Account..." : "Sign Up"}
+              {loading ? "Creating account..." : "Create account"}
             </button>
           </form>
 
-          <div className="mt-6 text-center">
-            <p className="text-gray-600">
-              Already have an account?{" "}
-              <Link
-                to={searchParams.get("next") ? `/login?next=${encodeURIComponent(searchParams.get("next"))}` : "/login"}
-                className="text-blue-600 hover:text-blue-700 font-semibold"
-              >
-                Login
-              </Link>
-            </p>
-          </div>
-        </div>
+          <p className="mt-6 text-center text-sm text-[#53656b]">
+            Already have an account?{" "}
+            <Link
+              to={loginPath}
+              className="font-semibold text-[#237c78] hover:text-[#172a32]"
+            >
+              Log in
+            </Link>
+          </p>
+        </section>
       </main>
 
       <Footer />
