@@ -90,7 +90,7 @@ const RoomHeader = ({
   return (
     <>
       {notification && (
-        <div className="fixed right-4 top-4 z-50" role="status" aria-live="polite">
+        <div className="fixed right-4 top-4 z-50" role="status">
           <div
             className={`flex items-center gap-2 rounded-lg border px-4 py-3 text-sm font-medium shadow-xl ${
               notification.type === "error"
@@ -114,7 +114,6 @@ const RoomHeader = ({
             <img
               src={logo}
               alt=""
-              aria-hidden="true"
               className="h-8 w-8 object-contain"
             />
             <span className="hidden text-sm font-bold tracking-tight sm:inline">
@@ -148,8 +147,7 @@ const RoomHeader = ({
             type="button"
             onClick={handleCopyLink}
             className={`${actionButtonClass} ${copied ? "text-[#71c9c4]" : ""}`}
-            aria-label={copied ? "Room link copied" : "Copy room link"}
-            title="Copy room link"
+            title={copied ? "Room link copied" : "Copy room link"}
           >
             <FontAwesomeIcon icon={copied ? faCheck : faCopy} aria-hidden="true" />
             <span className="hidden lg:inline">{copied ? "Copied" : "Share"}</span>
@@ -158,7 +156,6 @@ const RoomHeader = ({
             type="button"
             onClick={handleExport}
             className={`${actionButtonClass} hidden md:inline-flex`}
-            aria-label="Export project as HTML"
             title="Export project as HTML"
           >
             <FontAwesomeIcon icon={faDownload} aria-hidden="true" />
@@ -167,7 +164,6 @@ const RoomHeader = ({
           <button
             type="button"
             onClick={onToggleChat}
-            aria-label={isChatOpen ? "Close room chat" : "Open room chat"}
             aria-pressed={isChatOpen}
             className={`${actionButtonClass} ${isChatOpen ? "bg-[#29444d] text-[#71c9c4]" : ""}`}
             title={isChatOpen ? "Close chat" : "Open chat"}
@@ -180,7 +176,6 @@ const RoomHeader = ({
             <button
               type="button"
               onClick={() => setMenuOpen((previous) => !previous)}
-              aria-label="Room actions"
               aria-expanded={menuOpen}
               className={actionButtonClass}
               title="Room actions"

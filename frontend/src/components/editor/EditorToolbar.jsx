@@ -61,7 +61,6 @@ export default function EditorToolbar({
             type="button"
             className={confirmed(status === "formatted")}
             onClick={onFormat}
-            aria-label={`Format ${label}`}
             title={`Format ${label}`}
           >
             <FontAwesomeIcon icon={faMagic} />
@@ -79,7 +78,6 @@ export default function EditorToolbar({
             type="button"
             className={confirmed(status === "downloaded")}
             onClick={onDownload}
-            aria-label={`Download ${label}`}
             title={`Download ${label}`}
           >
             <FontAwesomeIcon icon={faDownload} />
@@ -88,8 +86,7 @@ export default function EditorToolbar({
             type="button"
             className={`${ACTION_BUTTON} text-[#d7e5e3] hover:bg-[#223941]`}
             onClick={onToggleOpen}
-            aria-label={`Collapse ${label} editor`}
-            title="Collapse"
+            title={`Collapse ${label} editor`}
           >
             <FontAwesomeIcon icon={faCompressAlt} />
           </button>
@@ -101,9 +98,8 @@ export default function EditorToolbar({
               type="button"
               className={`${ACTION_BUTTON} text-[#d7e5e3] hover:bg-[#223941]`}
               onClick={() => setMenuOpen((previous) => !previous)}
-              aria-label={`${label} editor options`}
               aria-expanded={menuOpen}
-              title="Options"
+              title={`${label} editor options`}
             >
               <FontAwesomeIcon icon={faBars} />
             </button>
@@ -144,8 +140,7 @@ export default function EditorToolbar({
             type="button"
             className={`${ACTION_BUTTON} text-[#d7e5e3] hover:bg-[#223941]`}
             onClick={onToggleOpen}
-            aria-label={`Expand ${label} editor`}
-            title="Expand"
+            title={`Expand ${label} editor`}
           >
             <FontAwesomeIcon icon={faExpandAlt} />
           </button>

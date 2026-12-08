@@ -121,7 +121,6 @@ function ScratchpadPage() {
             <div className="ml-auto flex flex-wrap items-center gap-2 px-2 py-1">
               <span
                 role="status"
-                aria-live="polite"
                 className={`mr-1 hidden text-xs sm:inline ${storageStatus === "error" ? "text-[#f0aaa0]" : "text-[#a9bcbd]"}`}
               >
                 {storageStatus === "saving"

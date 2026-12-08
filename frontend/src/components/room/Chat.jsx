@@ -101,9 +101,10 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
       <button
         type="button"
         onClick={onToggle}
-        aria-label="Close chat panel"
         className="fixed inset-0 z-20 cursor-default bg-[#172a32]/20 md:hidden"
-      />
+      >
+        <span className="sr-only">Close chat panel</span>
+      </button>
       <div
         className="fixed right-0 top-0 z-30 flex h-screen flex-col border-l border-[#d5e2dd] bg-[#f7f9f7] shadow-2xl"
         style={{ width: `min(${chatWidth}px, 92vw)` }}
@@ -128,9 +129,9 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
           <button
             type="button"
             onClick={onToggle}
-            aria-label="Close chat"
             className="grid h-8 w-8 place-items-center rounded-md text-[#c4d3d2] transition-colors hover:bg-[#29444d] hover:text-white"
           >
+            <span className="sr-only">Close chat</span>
             <span aria-hidden="true">✕</span>
           </button>
         </div>
@@ -241,9 +242,12 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
             className="border-t border-[#dce6e1] bg-white p-4"
           >
             <div className="flex flex-col gap-2">
+              <label htmlFor="room-chat-message" className="sr-only">
+                Chat message
+              </label>
               <textarea
                 ref={textareaRef}
-                aria-label="Chat message"
+                id="room-chat-message"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyDown={handleKeyDown}

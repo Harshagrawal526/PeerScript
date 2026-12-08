@@ -27,9 +27,9 @@ const Modal = ({ isOpen, onClose, title, children }) => {
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close dialog"
             className="rounded-md p-2 text-xl leading-none text-[#60727a] transition-colors hover:bg-[#f0f5f4] hover:text-[#172a32] focus-visible:ring-2 focus-visible:ring-[#237c78] focus-visible:ring-offset-2"
           >
+            <span className="sr-only">Close dialog</span>
             <span aria-hidden="true">×</span>
           </button>
         </div>

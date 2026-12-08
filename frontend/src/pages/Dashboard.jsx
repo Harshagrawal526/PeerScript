@@ -175,16 +175,14 @@ function Dashboard() {
           </section>
 
           <section
-            aria-label="Your rooms"
             className="overflow-hidden rounded-xl border border-[#d5e2dd] bg-[#fbfcfa] shadow-[0_14px_40px_rgba(23,42,50,0.05)]"
           >
             {loading ? (
               <div
                 className="divide-y divide-[#e4ebe7]"
                 role="status"
-                aria-label="Loading rooms"
-                aria-live="polite"
               >
+                <span className="sr-only">Loading rooms</span>
                 {[1, 2, 3].map((item) => (
                   <div
                     key={item}
@@ -265,7 +263,7 @@ function Dashboard() {
                         <button
                           type="button"
                           onClick={() => setSearch("")}
-                          aria-label="Clear search"
+                          title="Clear search"
                           className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#718186] hover:bg-[#edf4f1] hover:text-[#172a32]"
                         >
                           <FontAwesomeIcon icon={faXmark} aria-hidden="true" />
@@ -274,9 +272,9 @@ function Dashboard() {
                     </label>
                     <div
                       role="group"
-                      aria-label="Filter rooms by visibility"
                       className="flex rounded-md border border-[#d5e2dd] bg-[#f2f6f3] p-1"
                     >
+                      <span className="sr-only">Filter rooms by visibility</span>
                       {[
                         ["all", "All"],
                         ["private", "Private"],
@@ -390,7 +388,6 @@ function Dashboard() {
                               setNewRoomName(room.name || "");
                               setShowRenameModal(true);
                             }}
-                            aria-label={`Rename ${room.name || "room"}`}
                             title="Rename room"
                             className="grid h-9 w-9 place-items-center rounded-md text-[#718186] transition-colors hover:bg-[#edf4f1] hover:text-[#172a32]"
                           >
@@ -399,7 +396,6 @@ function Dashboard() {
                           <button
                             type="button"
                             onClick={() => handleDeleteRoom(room._id)}
-                            aria-label={`Delete ${room.name || "room"}`}
                             title="Delete room"
                             className="grid h-9 w-9 place-items-center rounded-md text-[#9a5a50] transition-colors hover:bg-[#fbefed] hover:text-[#8c352b]"
                           >

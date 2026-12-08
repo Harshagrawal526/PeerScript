@@ -102,7 +102,6 @@ const Header = () => {
               height="32"
               className="h-8 w-8 object-contain"
               alt=""
-              aria-hidden="true"
             />
             <span className="text-xl font-bold tracking-tight text-white">
               PeerScript
@@ -110,7 +109,6 @@ const Header = () => {
           </Link>
 
           <nav
-            aria-label="Main navigation"
             className="hidden items-center gap-1 md:flex"
           >
             {renderNavigationLinks()}
@@ -123,13 +121,13 @@ const Header = () => {
           <button
             type="button"
             className="inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-md text-white transition-colors hover:bg-[#223941] focus-visible:ring-2 focus-visible:ring-[#4cb9b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#172a32] md:hidden"
-            aria-label={
-              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
-            }
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-navigation"
             onClick={() => setMobileMenuOpen((open) => !open)}
           >
+            <span className="sr-only">
+              {mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            </span>
             <span className="h-0.5 w-5 rounded bg-current" />
             <span className="h-0.5 w-5 rounded bg-current" />
             <span className="h-0.5 w-5 rounded bg-current" />
@@ -140,7 +138,7 @@ const Header = () => {
           id="mobile-navigation"
           className={`${mobileMenuOpen ? "block" : "hidden"} border-t border-[#38515a] py-3 md:hidden`}
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col">
+          <nav className="flex flex-col">
             {renderNavigationLinks(true)}
           </nav>
           <div className="mt-3">{renderAuthActions(true)}</div>

@@ -16,19 +16,16 @@ const Loader = () => (
   <div
     className="grid min-h-screen place-items-center bg-[#eaf2ef] px-6"
     role="status"
-    aria-live="polite"
     aria-busy="true"
   >
     <div className="flex flex-col items-center text-center">
       <div className="relative grid h-16 w-16 place-items-center">
         <span
-          aria-hidden="true"
           className="absolute inset-0 animate-spin rounded-full border-2 border-[#c9dbd5] border-t-[#237c78]"
         />
         <img
           src={logo}
           alt=""
-          aria-hidden="true"
           className="h-8 w-8 object-contain"
         />
       </div>
