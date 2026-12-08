@@ -7,6 +7,8 @@ import { api } from "../utils/api";
 export const useRooms = () => {
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let cancelled = false;
@@ -14,9 +16,13 @@ export const useRooms = () => {
     const fetchRooms = async () => {
       try {
         const { data } = await api.get("/api/rooms");
-        if (!cancelled) setRooms(data.rooms);
+        if (!cancelled) {
+          setRooms(data.rooms);
+          setLoadError(false);
+        }
       } catch (error) {
         console.error("Fetch rooms error:", error);
+        if (!cancelled) setLoadError(true);
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -27,6 +33,11 @@ export const useRooms = () => {
     return () => {
       cancelled = true;
     };
+  }, [reloadKey]);
+
+  const reload = useCallback(() => {
+    setLoading(true);
+    setReloadKey((previous) => previous + 1);
   }, []);
 
   const createRoom = useCallback(async (name) => {
@@ -54,5 +65,5 @@ export const useRooms = () => {
     return true;
   }, []);
 
-  return { rooms, loading, createRoom, deleteRoom, renameRoom };
+  return { rooms, loading, loadError, reload, createRoom, deleteRoom, renameRoom };
 };
