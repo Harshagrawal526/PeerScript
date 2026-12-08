@@ -1,25 +1,31 @@
+const technologies = ["React", "Node.js", "Socket.io", "MongoDB"];
+
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white py-8 border-t border-gray-800">
-      <div className="container mx-auto px-6">
-        <div className="flex flex-col md:flex-row justify-between items-center">
-          <div className="mb-4 md:mb-0">
+    <footer className="border-t border-[#263b42] bg-[#172a32] py-8 text-white">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
+          <div className="text-center md:text-left">
             <p className="text-lg font-semibold">
-              &copy; {new Date().getFullYear()} PeerScript
+              © {new Date().getFullYear()} PeerScript
             </p>
-            <p className="text-sm text-gray-400 mt-1">
+            <p className="mt-1 text-sm text-[#a8b9ba]">
               Collaborate. Code. Create.
             </p>
           </div>
 
           <div className="flex flex-col items-center md:items-end">
-            <p className="text-sm text-gray-400 mb-2">Built with ❤️ using</p>
-            <div className="flex gap-3 text-xs">
-              <span className="bg-blue-600 px-2 py-1 rounded">React</span>
-              <span className="bg-green-600 px-2 py-1 rounded">Node.js</span>
-              <span className="bg-purple-600 px-2 py-1 rounded">Socket.io</span>
-              <span className="bg-green-700 px-2 py-1 rounded">MongoDB</span>
-            </div>
+            <p className="mb-2 text-sm text-[#a8b9ba]">Built with</p>
+            <ul className="flex flex-wrap justify-center gap-2 text-xs">
+              {technologies.map((technology) => (
+                <li
+                  key={technology}
+                  className="rounded-md border border-[#38515a] bg-[#223941] px-2.5 py-1.5 text-[#d7e5e3]"
+                >
+                  {technology}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </div>

@@ -45,7 +45,7 @@ function EditorPage() {
   }, []);
 
   const { size: editorHeight, startResize } = useDragResize({
-    initial: 50,
+    initial: 54,
     min: 5,
     max: 95,
     measure: measureEditorHeight,
@@ -136,10 +136,11 @@ function EditorPage() {
     return <Navigate to="/" replace />;
   }
 
-  const outputHeight = 100 - editorHeight;
-
   return (
-    <div className="h-screen flex flex-col bg-blue-50">
+    <div
+      className="flex h-screen flex-col overflow-hidden bg-[#eaf2ef]"
+      style={{ "--chat-width": `${chatWidth}px` }}
+    >
       <RoomHeader
         roomName={roomName}
         usersCount={usersCount}
@@ -148,7 +149,6 @@ function EditorPage() {
         onClearCode={clearCode}
         onToggleChat={toggleChat}
         isChatOpen={isChatOpen}
-        chatWidth={chatWidth}
         html={html}
         css={css}
         js={js}
@@ -156,11 +156,10 @@ function EditorPage() {
 
       <div
         ref={containerRef}
-        className="flex-1 flex flex-col overflow-hidden"
-        style={{ marginRight: isChatOpen ? `${chatWidth}px` : "0" }}
+        className={`flex min-h-0 flex-1 flex-col overflow-hidden ${isChatOpen ? "md:mr-[var(--chat-width)]" : ""}`}
       >
         <div
-          className="flex bg-blue-100/50 border-b-2 border-blue-200 overflow-hidden"
+          className="flex flex-none overflow-x-auto overflow-y-hidden border-b border-[#c9dbd5] bg-[#e3efeb]"
           style={{ height: `${editorHeight}%` }}
         >
           <Editor
@@ -182,10 +181,10 @@ function EditorPage() {
 
         <div
           onMouseDown={startResize}
-          className="resize-handle h-1.5 bg-gradient-to-r from-blue-500 to-purple-600 cursor-ns-resize hover:h-2.5 transition-all relative flex-shrink-0 group"
+          className="resize-handle group relative h-2 flex-shrink-0 cursor-ns-resize bg-[#d5e5df] transition-colors hover:bg-[#c9dbd5]"
         >
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-16 h-1 bg-white/60 rounded-full group-hover:bg-white/80 transition-colors"></div>
+            <div className="h-1 w-16 rounded-full bg-[#237c78] transition-colors group-hover:bg-[#172a32]" />
           </div>
         </div>
 
@@ -194,7 +193,7 @@ function EditorPage() {
           iframeRef={iframeRef}
           logs={logs}
           onClearLogs={clearLogs}
-          height={outputHeight}
+          isEmpty={!html.trim() && !css.trim() && !js.trim()}
         />
       </div>
 

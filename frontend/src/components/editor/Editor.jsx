@@ -11,12 +11,16 @@ import {
   drawSelection,
 } from "@codemirror/view";
 import { defaultKeymap, indentWithTab } from "@codemirror/commands";
-import { indentOnInput, bracketMatching } from "@codemirror/language";
+import {
+  bracketMatching,
+  defaultHighlightStyle,
+  indentOnInput,
+  syntaxHighlighting,
+} from "@codemirror/language";
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { html } from "@codemirror/lang-html";
 import { css } from "@codemirror/lang-css";
 import { javascript } from "@codemirror/lang-javascript";
-import { oneDark } from "@codemirror/theme-one-dark";
 import { yCollab, yUndoManagerKeymap } from "y-codemirror.next";
 import EditorToolbar from "./EditorToolbar";
 import { useEditorActions } from "../../hooks/useEditorActions";
@@ -27,6 +31,34 @@ const LANGUAGE_EXTENSIONS = {
   css: css(),
   js: javascript(),
 };
+
+const lightEditorTheme = EditorView.theme(
+  {
+    "&": {
+      color: "#23343a",
+      backgroundColor: "#fbfcfa",
+      fontSize: "14px",
+    },
+    ".cm-content": {
+      caretColor: "#237c78",
+      fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace",
+      padding: "12px 0",
+    },
+    ".cm-cursor, .cm-dropCursor": { borderLeftColor: "#237c78" },
+    "&.cm-focused .cm-cursor": { borderLeftColor: "#237c78" },
+    ".cm-selectionBackground, ::selection": { backgroundColor: "#d6ebe6" },
+    ".cm-gutters": {
+      color: "#87969a",
+      backgroundColor: "#f2f6f3",
+      border: "none",
+      borderRight: "1px solid #e2eae5",
+    },
+    ".cm-activeLineGutter": { backgroundColor: "#e8f0ec" },
+    ".cm-activeLine": { backgroundColor: "#f2f7f4" },
+    ".cm-line": { padding: "0 12px" },
+  },
+  { dark: false },
+);
 
 export default function Editor({ language, ytext, awareness }) {
   const [open, setOpen] = useState(true);
@@ -55,7 +87,8 @@ export default function Editor({ language, ytext, awareness }) {
           closeBrackets(),
           highlightActiveLine(),
           EditorView.lineWrapping,
-          oneDark,
+          lightEditorTheme,
+          syntaxHighlighting(defaultHighlightStyle),
           LANGUAGE_EXTENSIONS[language],
           keymap.of([
             ...closeBracketsKeymap,
@@ -77,7 +110,7 @@ export default function Editor({ language, ytext, awareness }) {
 
   return (
     <div
-      className={`grow basis-0 flex flex-col bg-blue-50/30 p-2 min-w-60 ${open ? "" : "grow-0"}`}
+      className={`flex min-w-60 grow basis-0 flex-col bg-[#b9ccc6] p-2 ${open ? "" : "grow-0"}`}
     >
       <EditorToolbar
         label={label}

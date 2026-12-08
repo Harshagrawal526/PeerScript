@@ -3,20 +3,23 @@ import { useAuth } from "../../context/AuthContext";
 import { useDragResize } from "../../hooks/useDragResize";
 import { useChatMessages } from "../../hooks/useChatMessages";
 
-const MIN_WIDTH_PERCENT = 0.1;
-const MAX_WIDTH_PERCENT = 0.35;
+const MIN_CHAT_WIDTH = 300;
+const MAX_CHAT_WIDTH = 480;
+const MOBILE_CHAT_WIDTH_PERCENT = 0.82;
+const MOBILE_CHAT_MAX_PERCENT = 0.92;
 
 // The panel is anchored to the right edge, so its width is the distance from
 // the pointer to that edge.
 const measureChatWidth = (event) => window.innerWidth - event.clientX;
-const minChatWidth = () => window.innerWidth * MIN_WIDTH_PERCENT;
-const maxChatWidth = () => window.innerWidth * MAX_WIDTH_PERCENT;
+const minChatWidth = () =>
+  Math.min(MIN_CHAT_WIDTH, window.innerWidth * MOBILE_CHAT_WIDTH_PERCENT);
+const maxChatWidth = () =>
+  Math.min(MAX_CHAT_WIDTH, window.innerWidth * MOBILE_CHAT_MAX_PERCENT);
 
 const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
   const [newMessage, setNewMessage] = useState("");
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
-  const chatRef = useRef(null);
 
   const { isAuthenticated } = useAuth();
 
@@ -31,7 +34,7 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
   } = useChatMessages(socket, roomId);
 
   const { size: chatWidth, startResize } = useDragResize({
-    initial: 320,
+    initial: Math.min(360, window.innerWidth * 0.86),
     min: minChatWidth,
     max: maxChatWidth,
     measure: measureChatWidth,
@@ -94,38 +97,52 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
   if (!isOpen) return null;
 
   return (
-    <div
-      ref={chatRef}
-      className="fixed right-0 top-0 h-screen bg-white border-l-2 border-blue-300 shadow-2xl flex flex-col z-30"
-      style={{ width: `${chatWidth}px` }}
-    >
-      {/* Resize Handle */}
+    <>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-label="Close chat panel"
+        className="fixed inset-0 z-20 cursor-default bg-[#172a32]/20 md:hidden"
+      />
       <div
-        onMouseDown={startResize}
-        className="chat-resize-handle absolute left-0 top-0 w-1.5 h-full cursor-ew-resize hover:bg-blue-400 transition-colors group"
-        style={{ marginLeft: "-3px" }}
+        className="fixed right-0 top-0 z-30 flex h-screen flex-col border-l border-[#d5e2dd] bg-[#f7f9f7] shadow-2xl"
+        style={{ width: `min(${chatWidth}px, 92vw)` }}
       >
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-1 h-12 bg-blue-400/50 rounded-full group-hover:bg-blue-500 transition-colors"></div>
-      </div>
-
-      {/* Header */}
-      <div className="bg-gradient-to-r from-blue-500 to-purple-600 text-white p-4 flex justify-between items-center">
-        <h3 className="text-lg font-bold">💬 Chat</h3>
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-label="Close chat"
-          className="text-white hover:text-blue-100 transition-colors text-xl cursor-pointer"
+        {/* Resize handle */}
+        <div
+          onMouseDown={startResize}
+          className="chat-resize-handle group absolute left-0 top-0 h-full w-1.5 cursor-ew-resize transition-colors hover:bg-[#4cb9b2]/30"
+          style={{ marginLeft: "-3px" }}
         >
-          <span aria-hidden="true">✕</span>
-        </button>
-      </div>
+          <div className="absolute left-1/2 top-1/2 h-12 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#237c78]/50 transition-colors group-hover:bg-[#237c78]" />
+        </div>
 
-      {/* Username setup (anonymous users only) */}
-      {!isUsernameSet ? (
-        <div className="flex-1 flex items-center justify-center p-6">
-          <form onSubmit={handleSetUsername} className="w-full">
-            <label className="block text-gray-700 font-semibold mb-2">
+        {/* Chat header */}
+        <div className="flex items-center justify-between border-b border-[#263b42] bg-[#172a32] px-4 py-3 text-white">
+          <div>
+            <h3 className="text-sm font-semibold">Room chat</h3>
+            <p className="mt-0.5 text-xs text-[#a9bcbd]">
+              Messages are visible to everyone here
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={onToggle}
+            aria-label="Close chat"
+            className="grid h-8 w-8 place-items-center rounded-md text-[#c4d3d2] transition-colors hover:bg-[#29444d] hover:text-white"
+          >
+            <span aria-hidden="true">✕</span>
+          </button>
+        </div>
+
+        {/* Username setup (anonymous users only) */}
+        {!isUsernameSet ? (
+          <div className="flex flex-1 items-center justify-center p-6">
+            <form onSubmit={handleSetUsername} className="w-full">
+            <label
+              htmlFor="chat-username"
+              className="mb-2 block text-sm font-semibold text-[#172a32]"
+            >
               {isAuthenticated
                 ? "Setting up your chat..."
                 : "Enter your name to start chatting:"}
@@ -134,20 +151,21 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
             {!isAuthenticated && (
               <>
                 <input
+                  id="chat-username"
                   type="text"
                   value={username}
                   onChange={(e) => changeUsername(e.target.value)}
                   placeholder="Your name"
                   maxLength={20}
-                  className="w-full px-4 py-2 border-2 border-blue-300 rounded-lg focus:outline-none focus:border-blue-500 mb-3"
+                  className="mb-3 w-full rounded-lg border border-[#c9dbd5] bg-white px-3 py-2.5 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/20"
                   autoFocus
                 />
                 {usernameError && (
-                  <p className="text-red-500 text-sm mb-3">{usernameError}</p>
+                  <p className="mb-3 text-sm text-[#8c352b]">{usernameError}</p>
                 )}
                 <button
                   type="submit"
-                  className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors font-semibold cursor-pointer"
+                  className="w-full rounded-lg bg-[#172a32] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
                 >
                   Join Chat
                 </button>
@@ -156,33 +174,32 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
 
             {isAuthenticated && (
               <div className="text-center">
-                <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-                <p className="text-gray-600">Please wait...</p>
+                <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-4 border-[#d5e5df] border-t-[#237c78]" />
+                <p className="text-sm text-[#60727a]">Please wait…</p>
               </div>
             )}
-          </form>
-        </div>
-      ) : (
-        <>
+            </form>
+          </div>
+        ) : (
+          <>
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-gradient-to-b from-blue-50 to-purple-50">
+          <div className="flex-1 space-y-3 overflow-y-auto bg-[#eef4f1] p-4">
             {isAuthenticated && (
-              <div className="bg-blue-100 border border-blue-300 rounded-lg p-3 mb-2 text-center text-sm text-blue-800">
-                ✅ Chatting as <strong>{username}</strong>
+              <div className="mb-2 rounded-lg border border-[#d5e5df] bg-white px-3 py-2.5 text-center text-xs text-[#60727a]">
+                Chatting as <strong className="text-[#172a32]">{username}</strong>
               </div>
             )}
 
             {messages.length === 0 ? (
-              <div className="text-center text-gray-500 mt-8">
-                <p className="text-4xl mb-2">💬</p>
-                <p>No messages yet</p>
-                <p className="text-sm">Start the conversation!</p>
+              <div className="mt-12 text-center text-[#718186]">
+                <p className="text-sm font-medium text-[#53656b]">No messages yet</p>
+                <p className="mt-1 text-xs">Start the conversation here.</p>
               </div>
             ) : (
               messages.map((msg, index) => (
                 <div key={index}>
                   {msg.type === "system" ? (
-                    <div className="text-center text-xs text-gray-500 italic my-2">
+                    <div className="my-2 text-center text-xs italic text-[#718186]">
                       {msg.message}
                     </div>
                   ) : (
@@ -192,13 +209,13 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
                       <div
                         className={`max-w-[75%] rounded-lg px-3 py-2 ${
                           msg.isOwn
-                            ? "bg-blue-600 text-white"
-                            : "bg-white border border-blue-200"
+                            ? "bg-[#237c78] text-white"
+                            : "border border-[#dce6e1] bg-white text-[#23343a]"
                         }`}
                       >
                         <p
                           className={`text-xs font-semibold mb-1 ${
-                            msg.isOwn ? "text-blue-100" : "text-blue-600"
+                            msg.isOwn ? "text-[#d6f2ee]" : "text-[#237c78]"
                           }`}
                         >
                           {msg.username}
@@ -207,7 +224,7 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
                           {msg.message}
                         </p>
                       </div>
-                      <span className="text-xs text-gray-500 mt-1">
+                      <span className="mt-1 text-[11px] text-[#849395]">
                         {formatTime(msg.timestamp)}
                       </span>
                     </div>
@@ -221,16 +238,17 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
           {/* Input */}
           <form
             onSubmit={handleSendMessage}
-            className="p-4 bg-white border-t-2 border-blue-200"
+            className="border-t border-[#dce6e1] bg-white p-4"
           >
             <div className="flex flex-col gap-2">
               <textarea
                 ref={textareaRef}
+                aria-label="Chat message"
                 value={newMessage}
                 onChange={(e) => setNewMessage(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder="Type a message... (Shift+Enter for new line)"
-                className="w-full px-4 py-2 border-2 border-blue-300 rounded-lg focus:outline-none focus:border-blue-500 resize-none"
+                className="w-full resize-none rounded-lg border border-[#c9dbd5] px-3 py-2.5 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none focus:ring-2 focus:ring-[#4cb9b2]/20"
                 maxLength={500}
                 rows={1}
                 style={{ minHeight: "40px", maxHeight: "240px" }}
@@ -238,15 +256,16 @@ const Chat = ({ socket, roomId, isOpen, onToggle, onResize }) => {
               <button
                 type="submit"
                 disabled={!newMessage.trim()}
-                className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-semibold cursor-pointer"
+                className="w-full rounded-lg bg-[#172a32] py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-not-allowed disabled:bg-[#c8d3d0]"
               >
                 Send
               </button>
             </div>
           </form>
-        </>
-      )}
-    </div>
+          </>
+        )}
+        </div>
+    </>
   );
 };
 

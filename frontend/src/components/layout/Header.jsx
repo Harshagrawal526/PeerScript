@@ -1,88 +1,150 @@
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import img from "../../assets/img.svg";
 
-const Header = ({ transparent = false }) => {
+const navigationLinks = [
+  { to: "/", label: "Home" },
+  { to: "/scratchpad", label: "Scratchpad" },
+  { to: "/about", label: "About" },
+];
+
+const Header = () => {
   const { user, isAuthenticated, logout, loading } = useAuth();
   const navigate = useNavigate();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleLogout = () => {
     if (window.confirm("Are you sure you want to logout?")) {
       logout();
+      setMobileMenuOpen(false);
       navigate("/");
     }
   };
 
-  return (
-    <header
-      className={`sticky top-0 z-40 backdrop-blur-md ${
-        transparent
-          ? "bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 border-b border-blue-400"
-          : "bg-gradient-to-r from-blue-500 to-purple-600 border-b border-blue-600"
-      } shadow-md transition-all duration-300`}
-    >
-      <div className="container mx-auto px-6 py-4 flex justify-between items-center">
-        {/* LEFT: Logo + Project Name */}
-        <Link to="/" className="flex items-center gap-3 group">
-          <img
-            src={img}
-            className="h-10 w-10 rounded-lg shadow-[0_4px_15px_rgba(0,0,0,0.3)] group-hover:shadow-[0_6px_20px_rgba(0,0,0,0.4)] group-hover:scale-110 transition-all duration-300"
-            alt="PeerScript Logo"
-          />
-          <span className="text-2xl font-bold text-white">PeerScript</span>
-        </Link>
+  const closeMobileMenu = () => setMobileMenuOpen(false);
 
-        {/* RIGHT: Navigation Links */}
-        <nav className="flex items-center gap-8">
+  const renderNavigationLinks = (mobile = false) =>
+    navigationLinks.map(({ to, label }) => (
+      <Link
+        key={to}
+        to={to}
+        onClick={mobile ? closeMobileMenu : undefined}
+        className="rounded-md px-3 py-2 text-sm font-medium text-[#c4d3d2] transition-colors hover:bg-[#223941] hover:text-white"
+      >
+        {label}
+      </Link>
+    ));
+
+  const renderAuthActions = (mobile = false) => {
+    if (loading) return null;
+
+    if (isAuthenticated) {
+      return (
+        <div
+          className={
+            mobile
+              ? "flex items-center justify-between gap-3 border-t border-[#38515a] px-3 pt-4"
+              : "flex items-center gap-3"
+          }
+        >
+          <span className="max-w-40 truncate text-sm text-[#c4d3d2]">
+            {user?.username}
+          </span>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="rounded-md border border-[#38515a] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#223941]"
+          >
+            Log out
+          </button>
+        </div>
+      );
+    }
+
+    return (
+      <div
+        className={
+          mobile
+            ? "flex items-center gap-2 border-t border-[#38515a] px-3 pt-4"
+            : "flex items-center gap-2"
+        }
+      >
+        <Link
+          to="/login"
+          onClick={mobile ? closeMobileMenu : undefined}
+          className="rounded-md px-3 py-2 text-sm font-medium text-[#c4d3d2] transition-colors hover:text-white"
+        >
+          Log in
+        </Link>
+        <Link
+          to="/register"
+          onClick={mobile ? closeMobileMenu : undefined}
+          className="rounded-md bg-[#4cb9b2] px-4 py-2 text-sm font-semibold text-[#172a32] transition-colors hover:bg-[#71c9c4]"
+        >
+          Get started
+        </Link>
+      </div>
+    );
+  };
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-[#263b42] bg-[#172a32]">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <div className="flex h-14 items-center justify-between gap-4">
           <Link
             to="/"
-            className="text-white hover:text-blue-100 transition-colors font-medium"
+            className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:ring-2 focus-visible:ring-[#4cb9b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#172a32]"
           >
-            Home
-          </Link>
-          <Link
-            to="/scratchpad"
-            className="text-white hover:text-blue-100 transition-colors font-medium"
-          >
-            Scratchpad
-          </Link>
-          <Link
-            to="/about"
-            className="text-white hover:text-blue-100 transition-colors font-medium"
-          >
-            About
+            <img
+              src={img}
+              width="32"
+              height="32"
+              className="h-8 w-8 object-contain"
+              alt=""
+              aria-hidden="true"
+            />
+            <span className="text-xl font-bold tracking-tight text-white">
+              PeerScript
+            </span>
           </Link>
 
-          {!loading &&
-            (isAuthenticated ? (
-              <>
-                <span className="text-white font-medium">
-                  👋 {user?.username}
-                </span>
-                <button
-                  onClick={handleLogout}
-                  className="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-colors font-medium cursor-pointer"
-                >
-                  Logout
-                </button>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="text-white hover:text-blue-100 transition-colors font-medium"
-                >
-                  Login
-                </Link>
-                <Link
-                  to="/register"
-                  className="bg-white text-blue-600 hover:bg-blue-50 px-4 py-2 rounded-lg transition-colors font-semibold"
-                >
-                  Sign Up
-                </Link>
-              </>
-            ))}
-        </nav>
+          <nav
+            aria-label="Main navigation"
+            className="hidden items-center gap-1 md:flex"
+          >
+            {renderNavigationLinks()}
+          </nav>
+
+          <div className="hidden items-center md:flex">
+            {renderAuthActions()}
+          </div>
+
+          <button
+            type="button"
+            className="inline-flex h-9 w-9 flex-col items-center justify-center gap-1.5 rounded-md text-white transition-colors hover:bg-[#223941] focus-visible:ring-2 focus-visible:ring-[#4cb9b2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#172a32] md:hidden"
+            aria-label={
+              mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+            }
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+          >
+            <span className="h-0.5 w-5 rounded bg-current" />
+            <span className="h-0.5 w-5 rounded bg-current" />
+            <span className="h-0.5 w-5 rounded bg-current" />
+          </button>
+        </div>
+
+        <div
+          id="mobile-navigation"
+          className={`${mobileMenuOpen ? "block" : "hidden"} border-t border-[#38515a] py-3 md:hidden`}
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col">
+            {renderNavigationLinks(true)}
+          </nav>
+          <div className="mt-3">{renderAuthActions(true)}</div>
+        </div>
       </div>
     </header>
   );

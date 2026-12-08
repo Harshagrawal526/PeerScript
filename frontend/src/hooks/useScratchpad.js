@@ -24,8 +24,10 @@ const saveToStorage = (ytexts) => {
         js: ytexts.js.toString(),
       }),
     );
+    return true;
   } catch {
     // localStorage full or unavailable — edits still work in memory
+    return false;
   }
 };
 
@@ -34,6 +36,7 @@ const saveToStorage = (ytexts) => {
 // Editor, useLivePreview, etc. work without changes.
 export const useScratchpad = () => {
   const [collab, setCollab] = useState(null);
+  const [storageStatus, setStorageStatus] = useState("saved");
   const saveTimer = useRef(null);
 
   useEffect(() => {
@@ -56,8 +59,11 @@ export const useScratchpad = () => {
 
     // Persist on any change, debounced
     const onUpdate = () => {
+      setStorageStatus("saving");
       clearTimeout(saveTimer.current);
-      saveTimer.current = setTimeout(() => saveToStorage(ytexts), SAVE_DELAY_MS);
+      saveTimer.current = setTimeout(() => {
+        setStorageStatus(saveToStorage(ytexts) ? "saved" : "error");
+      }, SAVE_DELAY_MS);
     };
     ydoc.on("update", onUpdate);
 
@@ -74,5 +80,5 @@ export const useScratchpad = () => {
     };
   }, []);
 
-  return collab;
+  return { collab, storageStatus };
 };

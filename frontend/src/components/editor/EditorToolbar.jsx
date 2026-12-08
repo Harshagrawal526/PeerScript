@@ -10,12 +10,16 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 const ACTION_BUTTON =
-  "text-white cursor-pointer bg-none border-none px-2 py-1 rounded transition-colors";
+  "cursor-pointer border-none bg-none px-2 py-1 rounded transition-colors";
 const MENU_ITEM =
-  "w-full text-left px-4 py-2 hover:bg-blue-50 transition-colors cursor-pointer flex items-center gap-2";
+  "flex w-full cursor-pointer items-center gap-2 px-4 py-2 text-left text-[#172a32] transition-colors hover:bg-[#eaf2ef]";
 
 const confirmed = (active) =>
-  `${ACTION_BUTTON} ${active ? "bg-green-500" : "hover:bg-white/20"}`;
+  `${ACTION_BUTTON} ${
+    active
+      ? "bg-[#4cb9b2] text-[#172a32]"
+      : "text-[#d7e5e3] hover:bg-[#223941]"
+  }`;
 
 export default function EditorToolbar({
   label,
@@ -48,7 +52,7 @@ export default function EditorToolbar({
   };
 
   return (
-    <div className="flex justify-between items-center bg-gradient-to-r from-blue-600 to-purple-600 text-white pl-4 pr-2 py-2 rounded-t-lg shadow-md">
+    <div className="flex items-center justify-between rounded-t-lg border-b border-[#263b42] bg-[#172a32] py-2 pl-4 pr-2 text-white">
       <span className="font-semibold">{label}</span>
 
       {open ? (
@@ -82,7 +86,7 @@ export default function EditorToolbar({
           </button>
           <button
             type="button"
-            className={`${ACTION_BUTTON} hover:bg-white/20`}
+            className={`${ACTION_BUTTON} text-[#d7e5e3] hover:bg-[#223941]`}
             onClick={onToggleOpen}
             aria-label={`Collapse ${label} editor`}
             title="Collapse"
@@ -95,7 +99,7 @@ export default function EditorToolbar({
           <div className="relative" ref={menuRef}>
             <button
               type="button"
-              className={`${ACTION_BUTTON} hover:bg-white/20`}
+              className={`${ACTION_BUTTON} text-[#d7e5e3] hover:bg-[#223941]`}
               onClick={() => setMenuOpen((previous) => !previous)}
               aria-label={`${label} editor options`}
               aria-expanded={menuOpen}
@@ -105,13 +109,13 @@ export default function EditorToolbar({
             </button>
 
             {menuOpen && (
-              <div className="absolute right-0 top-full mt-1 bg-white text-gray-800 rounded-lg shadow-xl border border-gray-200 py-2 z-50 min-w-[150px]">
+              <div className="absolute right-0 top-full z-50 mt-1 min-w-[150px] rounded-lg border border-[#d5e5df] bg-[#f7f9f7] py-2 text-[#172a32] shadow-xl">
                 <button
                   type="button"
                   onClick={fromMenu(onFormat)}
                   className={MENU_ITEM}
                 >
-                  <FontAwesomeIcon icon={faMagic} className="text-blue-600" />
+                  <FontAwesomeIcon icon={faMagic} className="text-[#237c78]" />
                   <span>Format</span>
                 </button>
                 <button
@@ -119,7 +123,7 @@ export default function EditorToolbar({
                   onClick={fromMenu(onCopy)}
                   className={MENU_ITEM}
                 >
-                  <FontAwesomeIcon icon={faCopy} className="text-blue-600" />
+                  <FontAwesomeIcon icon={faCopy} className="text-[#237c78]" />
                   <span>Copy</span>
                 </button>
                 <button
@@ -129,7 +133,7 @@ export default function EditorToolbar({
                 >
                   <FontAwesomeIcon
                     icon={faDownload}
-                    className="text-blue-600"
+                    className="text-[#237c78]"
                   />
                   <span>Download</span>
                 </button>
@@ -138,7 +142,7 @@ export default function EditorToolbar({
           </div>
           <button
             type="button"
-            className={`${ACTION_BUTTON} hover:bg-white/20`}
+            className={`${ACTION_BUTTON} text-[#d7e5e3] hover:bg-[#223941]`}
             onClick={onToggleOpen}
             aria-label={`Expand ${label} editor`}
             title="Expand"
