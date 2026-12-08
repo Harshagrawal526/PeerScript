@@ -136,8 +136,6 @@ function EditorPage() {
     return <Navigate to="/" replace />;
   }
 
-  const outputHeight = 100 - editorHeight;
-
   return (
     <div className="h-screen flex flex-col bg-blue-50">
       <RoomHeader
@@ -156,11 +154,11 @@ function EditorPage() {
 
       <div
         ref={containerRef}
-        className="flex-1 flex flex-col overflow-hidden"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden"
         style={{ marginRight: isChatOpen ? `${chatWidth}px` : "0" }}
       >
         <div
-          className="flex bg-blue-100/50 border-b-2 border-blue-200 overflow-hidden"
+          className="flex flex-none overflow-hidden border-b-2 border-blue-200 bg-blue-100/50"
           style={{ height: `${editorHeight}%` }}
         >
           <Editor
@@ -194,7 +192,6 @@ function EditorPage() {
           iframeRef={iframeRef}
           logs={logs}
           onClearLogs={clearLogs}
-          height={outputHeight}
         />
       </div>
 
