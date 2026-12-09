@@ -79,12 +79,10 @@ export const login = async (req, res) => {
 };
 
 // GET /api/auth/me
-// authenticate loads the user from the HttpOnly cookie. Return the token in
-// memory for the frontend's Socket.IO authentication; HTTP requests use the cookie.
+// authenticate verifies the request and attaches the user to req.
 export const getMe = async (req, res) => {
   res.json({
     success: true,
-    token: req.cookies.token,
     user: {
       id: req.user._id,
       username: req.user.username,

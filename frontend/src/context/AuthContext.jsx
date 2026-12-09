@@ -11,7 +11,6 @@ export const useAuth = () => {
 
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [token, setToken] = useState(null);
   const [loading, setLoading] = useState(true);
   const [initialCheckDone, setInitialCheckDone] = useState(false);
 
@@ -20,11 +19,9 @@ export const AuthProvider = ({ children }) => {
       try {
         const { data } = await api.get("/api/auth/me");
         setUser(data.user);
-        setToken(data.token);
       } catch (error) {
         console.error("Auth check error:", error);
         setUser(null);
-        setToken(null);
       }
 
       setLoading(false);
@@ -42,9 +39,7 @@ export const AuthProvider = ({ children }) => {
         password,
       });
 
-      const session = await api.get("/api/auth/me");
       setUser(data.user);
-      setToken(session.data.token);
       return { success: true };
     } catch (error) {
       console.error("Register error:", error);
@@ -59,9 +54,7 @@ export const AuthProvider = ({ children }) => {
         password,
       });
 
-      const session = await api.get("/api/auth/me");
       setUser(data.user);
-      setToken(session.data.token);
       return { success: true };
     } catch (error) {
       console.error("Login error:", error);
@@ -76,7 +69,6 @@ export const AuthProvider = ({ children }) => {
       console.error("Logout error:", error);
     } finally {
       setUser(null);
-      setToken(null);
     }
   };
 
@@ -84,7 +76,6 @@ export const AuthProvider = ({ children }) => {
     <AuthContext.Provider
       value={{
         user,
-        token,
         loading,
         initialCheckDone,
         register,

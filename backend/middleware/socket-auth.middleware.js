@@ -1,13 +1,11 @@
 import jwt from "jsonwebtoken";
+import { parse } from "cookie";
 import User from "../models/user.model.js";
 
 const socketAuthMiddleware = async (socket, next) => {
   try {
-    const token = socket.handshake.auth.token;
-
-    if (!token) {
-      return next(new Error("Authentication required"));
-    }
+    const { token } = parse(socket.handshake.headers.cookie || "");
+    if (!token) return next(new Error("Authentication required"));
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
 

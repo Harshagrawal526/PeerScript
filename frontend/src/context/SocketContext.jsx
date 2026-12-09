@@ -10,14 +10,14 @@ export const useSocket = () => {
 export const SocketProvider = ({ children }) => {
   const [socket, setSocket] = useState(null);
   const [connected, setConnected] = useState(false);
-  const { token } = useAuth();
+  const { user } = useAuth();
 
   useEffect(() => {
-    const newSocket = io(SOCKET_URL, {
-      auth: {
-        token: token || null,
-      },
-    });
+    if (!user) {
+      setSocket(null);
+      return;
+    }
+    const newSocket = io(SOCKET_URL, { withCredentials: true });
 
     newSocket.on("connect", () => setConnected(true));
 
@@ -26,10 +26,11 @@ export const SocketProvider = ({ children }) => {
     newSocket.on("connect_error", (error) => {
       console.error("Connection error:", error);
     });
+
     setSocket(newSocket);
 
     return () => newSocket.close();
-  }, [token]); // Reconnect when the auth token changes
+  }, [user?.id]); // reconnect on login/logout
 
   return (
     <SocketContext.Provider value={{ socket, connected }}>
