@@ -8,12 +8,19 @@ import {
   logout,
 } from "../controllers/authController.js";
 import { loginValidator, registerValidator } from "../validators/index.js";
+import { authLimiter } from "../utils/rate-limiter.js";
 
 const router = express.Router();
 
-router.post("/register", registerValidator, validateRequest, register);
+router.post(
+  "/register",
+  authLimiter,
+  registerValidator,
+  validateRequest,
+  register,
+);
 
-router.post("/login", loginValidator, validateRequest, login);
+router.post("/login", authLimiter, loginValidator, validateRequest, login);
 
 router.get("/me", requireAuth, getMe);
 router.post("/logout", logout);

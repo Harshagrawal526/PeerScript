@@ -1,12 +1,12 @@
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
-import rateLimit from "express-rate-limit";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.js";
 import roomRoutes from "./routes/rooms.js";
 import errorHandler from "./middleware/errorHandler.js";
 import { expressCorsOptions } from "./config/cors.js";
+import { apiLimiter } from "./utils/rate-limiter.js";
 
 const app = express();
 
@@ -18,27 +18,7 @@ app.use(cors(expressCorsOptions));
 app.use(cookieParser());
 app.use(express.json());
 
-const apiLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 300,
-  standardHeaders: true,
-  legacyHeaders: false,
-});
-
-const authLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 20,
-  standardHeaders: true,
-  legacyHeaders: false,
-  message: {
-    success: false,
-    message: "Too many attempts, please try again later",
-  },
-});
-
 app.use("/api", apiLimiter);
-app.use("/api/auth/login", authLimiter);
-app.use("/api/auth/register", authLimiter);
 
 app.get("/", (req, res) => {
   res.json({
