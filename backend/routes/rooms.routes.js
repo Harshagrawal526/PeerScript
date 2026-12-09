@@ -11,7 +11,7 @@ import {
   getRoom,
   updateRoom,
   deleteRoom,
-} from "../controllers/roomController.js";
+} from "../controllers/room.controller.js";
 
 const router = express.Router();
 

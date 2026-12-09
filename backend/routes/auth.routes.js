@@ -6,7 +6,7 @@ import {
   login,
   getMe,
   logout,
-} from "../controllers/authController.js";
+} from "../controllers/auth.controller.js";
 import { loginValidator, registerValidator } from "../validators/index.js";
 import { authLimiter } from "../utils/rate-limiter.js";
 
