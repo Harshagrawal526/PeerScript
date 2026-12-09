@@ -79,7 +79,7 @@ export const login = async (req, res) => {
 };
 
 // GET /api/auth/me
-// authenticate verifies the request and attaches the user to req.
+// auth middleware verifies the request and attaches the user to req.
 export const getMe = async (req, res) => {
   res.json({
     success: true,

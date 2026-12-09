@@ -1,6 +1,8 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { api } from "../utils/api";
+
 const AuthContext = createContext();
+
 export const useAuth = () => {
   const context = useContext(AuthContext);
   if (!context) {
@@ -12,7 +14,6 @@ export const useAuth = () => {
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [initialCheckDone, setInitialCheckDone] = useState(false);
 
   useEffect(() => {
     const checkAuth = async () => {
@@ -25,7 +26,6 @@ export const AuthProvider = ({ children }) => {
       }
 
       setLoading(false);
-      setInitialCheckDone(true);
     };
 
     checkAuth();
@@ -77,7 +77,6 @@ export const AuthProvider = ({ children }) => {
       value={{
         user,
         loading,
-        initialCheckDone,
         register,
         login,
         logout,
