@@ -1,4 +1,4 @@
-import Room from "../models/Room.js";
+import Room from "../models/room.model.js";
 
 // Handles the creator field whether or not it has been populated.
 const isCreator = (room, userId) => {

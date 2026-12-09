@@ -1,5 +1,5 @@
 import * as Y from "yjs";
-import Room from "../models/Room.js";
+import Room from "../models/room.model.js";
 
 const LANGUAGES = ["html", "css", "js"];
 const SAVE_DEBOUNCE_MS = 2000;

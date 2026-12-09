@@ -5,7 +5,7 @@ import cookieParser from "cookie-parser";
 import authRouter from "./routes/auth.routes.js";
 import roomRouter from "./routes/rooms.routes.js";
 import healthcheckRouter from "./routes/healthcheck.routes.js";
-import errorHandler from "./middleware/errorHandler.js";
+import errorHandler from "./middleware/error-handler.middleware.js";
 import { expressCorsOptions } from "./config/cors.js";
 import { apiLimiter } from "./utils/rate-limiter.js";
 

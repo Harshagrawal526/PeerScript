@@ -1,6 +1,6 @@
 import express from "express";
-import { requireAuth } from "../middleware/auth.js";
-import validateRequest from "../middleware/validateRequest.js";
+import { requireAuth } from "../middleware/auth.middleware.js";
+import validateRequest from "../middleware/validate-request.middleware.js";
 import {
   register,
   login,

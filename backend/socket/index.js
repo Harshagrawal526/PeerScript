@@ -1,6 +1,6 @@
 import { Server } from "socket.io";
 import { socketCorsOptions } from "../config/cors.js";
-import socketAuthMiddleware from "../middleware/socketAuth.js";
+import socketAuthMiddleware from "../middleware/socket-auth.middleware.js";
 import {
   handleJoinRoom,
   handleLeaveRoom,
