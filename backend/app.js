@@ -4,6 +4,7 @@ import helmet from "helmet";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/auth.js";
 import roomRoutes from "./routes/rooms.js";
+import healthcheckRoutes from "./routes/healthcheck.js";
 import errorHandler from "./middleware/errorHandler.js";
 import { expressCorsOptions } from "./config/cors.js";
 import { apiLimiter } from "./utils/rate-limiter.js";
@@ -20,14 +21,7 @@ app.use(express.json());
 
 app.use("/api", apiLimiter);
 
-app.get("/", (req, res) => {
-  res.json({
-    message: "PeerScript Backend is running!",
-    version: "4.0.0",
-    status: "healthy",
-  });
-});
-
+app.use("/", healthcheckRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/rooms", roomRoutes);
 
