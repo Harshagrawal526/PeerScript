@@ -2,9 +2,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import cookieParser from "cookie-parser";
-import authRoutes from "./routes/auth.js";
-import roomRoutes from "./routes/rooms.js";
-import healthcheckRoutes from "./routes/healthcheck.js";
+import authRouter from "./routes/auth.routes.js";
+import roomRouter from "./routes/rooms.routes.js";
+import healthcheckRouter from "./routes/healthcheck.routes.js";
 import errorHandler from "./middleware/errorHandler.js";
 import { expressCorsOptions } from "./config/cors.js";
 import { apiLimiter } from "./utils/rate-limiter.js";
@@ -21,9 +21,9 @@ app.use(express.json());
 
 app.use("/api", apiLimiter);
 
-app.use("/", healthcheckRoutes);
-app.use("/api/auth", authRoutes);
-app.use("/api/rooms", roomRoutes);
+app.use("/", healthcheckRouter);
+app.use("/api/auth", authRouter);
+app.use("/api/rooms", roomRouter);
 
 app.use("/api", (req, res) => {
   res.status(404).json({ success: false, message: "Not found" });
