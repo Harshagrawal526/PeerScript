@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
@@ -19,7 +19,7 @@ import { useRooms } from "../hooks/useRooms";
 
 function Dashboard() {
   const navigate = useNavigate();
-  const { user, isAuthenticated } = useAuth();
+  const { user } = useAuth();
 
   const [showCreateModal, setShowCreateModal] = useState(false);
   const [newRoomName, setNewRoomName] = useState("");
@@ -59,12 +59,6 @@ function Dashboard() {
           new Date(first.updatedAt).getTime(),
       );
   }, [rooms, search, visibilityFilter]);
-
-  useEffect(() => {
-    if (!isAuthenticated) {
-      navigate("/login");
-    }
-  }, [isAuthenticated, navigate]);
 
   const handleCreateRoom = async (e) => {
     e.preventDefault();
@@ -141,10 +135,6 @@ function Dashboard() {
           : "numeric",
     });
   };
-
-  if (!isAuthenticated) {
-    return null;
-  }
 
   return (
     <div className="flex min-h-screen flex-col bg-[#eaf2ef]">

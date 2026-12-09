@@ -1,5 +1,10 @@
 import { lazy, Suspense } from "react";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import {
+  createBrowserRouter,
+  Navigate,
+  RouterProvider,
+  useLocation,
+} from "react-router-dom";
 import { useAuth } from "./context/AuthContext";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -33,22 +38,51 @@ const Loader = () => (
 
 const page = (element) => <Suspense fallback={<Loader />}>{element}</Suspense>;
 
+const RequireAuth = ({ children }) => {
+  const { user, loading } = useAuth();
+  const location = useLocation();
+
+  if (loading) return <Loader />;
+
+  if (!user) {
+    const next = `${location.pathname}${location.search}`;
+    return (
+      <Navigate
+        to={`/login?next=${encodeURIComponent(next)}`}
+        replace
+      />
+    );
+  }
+
+  return children;
+};
+
 const router = createBrowserRouter([
   { path: "/", element: <Home /> },
-  { path: "/app", element: page(<EditorPage />) },
+  {
+    path: "/app",
+    element: page(
+      <RequireAuth>
+        <EditorPage />
+      </RequireAuth>,
+    ),
+  },
   { path: "/scratchpad", element: page(<ScratchpadPage />) },
   { path: "/about", element: <About /> },
   { path: "/login", element: <Login /> },
   { path: "/register", element: <Register /> },
-  { path: "/dashboard", element: <Dashboard /> },
+  {
+    path: "/dashboard",
+    element: (
+      <RequireAuth>
+        <Dashboard />
+      </RequireAuth>
+    ),
+  },
   { path: "*", element: <NotFound /> },
 ]);
 
 function App() {
-  const { loading } = useAuth();
-  if (loading) {
-    return <Loader />;
-  }
   return <RouterProvider router={router} />;
 }
 

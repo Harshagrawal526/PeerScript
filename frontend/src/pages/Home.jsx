@@ -10,13 +10,15 @@ import { api } from "../utils/api";
 
 function Home() {
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, loading: authLoading } = useAuth();
   const [roomId, setRoomId] = useState("");
   const [showQuickCreateModal, setShowQuickCreateModal] = useState(false);
   const [quickRoomName, setQuickRoomName] = useState("");
   const [creatingQuick, setCreatingQuick] = useState(false);
 
   const quickCreateRoom = async () => {
+    if (authLoading) return;
+
     if (isAuthenticated) {
       setShowQuickCreateModal(true);
     } else {
@@ -42,6 +44,8 @@ function Home() {
   };
 
   const joinRoom = () => {
+    if (authLoading) return;
+
     if (roomId.trim()) {
       const extractedRoomId = extractRoomIdFromInput(roomId.trim());
       if (!isAuthenticated) {
@@ -75,9 +79,23 @@ function Home() {
               <button
                 type="button"
                 onClick={quickCreateRoom}
-                className="rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
+                disabled={authLoading}
+                aria-busy={authLoading}
+                className="inline-flex items-center gap-2 rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-wait disabled:opacity-60"
               >
-                Create a room <span aria-hidden="true">→</span>
+                {authLoading && (
+                  <span
+                    aria-hidden="true"
+                    className="h-3 w-3 animate-spin rounded-full border-2 border-current border-r-transparent"
+                  />
+                )}
+                {authLoading ? (
+                  "Checking session…"
+                ) : (
+                  <>
+                    Create a room <span aria-hidden="true">→</span>
+                  </>
+                )}
               </button>
               <a
                 href="/scratchpad"
@@ -143,9 +161,17 @@ function Home() {
             />
             <button
               type="submit"
-              className="rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d]"
+              disabled={authLoading}
+              aria-busy={authLoading}
+              className="inline-flex items-center gap-2 rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-wait disabled:opacity-60"
             >
-              Join room
+              {authLoading && (
+                <span
+                  aria-hidden="true"
+                  className="h-3 w-3 animate-spin rounded-full border-2 border-current border-r-transparent"
+                />
+              )}
+              {authLoading ? "Checking session…" : "Join room"}
             </button>
           </form>
         </section>
