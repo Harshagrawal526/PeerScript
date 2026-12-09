@@ -1,5 +1,5 @@
 import express from "express";
-import { requireAuth, optionalAuth } from "../middleware/auth.middleware.js";
+import { authenticate } from "../middleware/auth.middleware.js";
 import validateRequest from "../middleware/validate-request.middleware.js";
 import {
   createRoomValidator,
@@ -15,20 +15,16 @@ import {
 
 const router = express.Router();
 
-router.post("/", requireAuth, createRoomValidator, validateRequest, createRoom);
+router.use(authenticate);
 
-router.get("/", requireAuth, getRooms);
+router.post("/", createRoomValidator, validateRequest, createRoom);
 
-router.get("/:roomId", optionalAuth, getRoom);
+router.get("/", getRooms);
 
-router.put(
-  "/:roomId",
-  requireAuth,
-  updateRoomValidator,
-  validateRequest,
-  updateRoom,
-);
+router.get("/:roomId", getRoom);
 
-router.delete("/:roomId", requireAuth, deleteRoom);
+router.put("/:roomId", updateRoomValidator, validateRequest, updateRoom);
+
+router.delete("/:roomId", deleteRoom);
 
 export default router;

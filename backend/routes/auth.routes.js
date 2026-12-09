@@ -1,5 +1,5 @@
 import express from "express";
-import { requireAuth } from "../middleware/auth.middleware.js";
+import { authenticate } from "../middleware/auth.middleware.js";
 import validateRequest from "../middleware/validate-request.middleware.js";
 import {
   register,
@@ -22,7 +22,7 @@ router.post(
 
 router.post("/login", authLimiter, loginValidator, validateRequest, login);
 
-router.get("/me", requireAuth, getMe);
+router.get("/me", authenticate, getMe);
 router.post("/logout", logout);
 
 export default router;
