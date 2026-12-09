@@ -76,27 +76,25 @@ function Home() {
               build better ideas with your team.
             </p>
             <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={quickCreateRoom}
-                disabled={authLoading}
-                aria-busy={authLoading}
-                className="inline-flex items-center gap-2 rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-wait disabled:opacity-60"
-              >
+              <span className="group relative inline-flex">
+                <button
+                  type="button"
+                  onClick={quickCreateRoom}
+                  disabled={authLoading}
+                  aria-busy={authLoading}
+                  className="rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  Create a room <span aria-hidden="true">→</span>
+                </button>
                 {authLoading && (
                   <span
-                    aria-hidden="true"
-                    className="h-3 w-3 animate-spin rounded-full border-2 border-current border-r-transparent"
-                  />
+                    role="tooltip"
+                    className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-2 w-max -translate-x-1/2 rounded-md bg-[#172a32] px-3 py-2 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100"
+                  >
+                    Checking sign-in…
+                  </span>
                 )}
-                {authLoading ? (
-                  "Checking session…"
-                ) : (
-                  <>
-                    Create a room <span aria-hidden="true">→</span>
-                  </>
-                )}
-              </button>
+              </span>
               <a
                 href="/scratchpad"
                 className="rounded-lg border border-[#d2e0df] bg-white px-5 py-3 text-sm font-semibold text-[#172a32] transition-colors hover:bg-[#f3f8f7]"
@@ -159,20 +157,24 @@ function Home() {
               onChange={(event) => setRoomId(event.target.value)}
               className="min-w-0 flex-1 rounded-lg border border-[#d2e0df] bg-white px-4 py-3 text-sm text-[#172a32] placeholder:text-[#849395] focus:border-[#4cb9b2] focus:outline-none"
             />
-            <button
-              type="submit"
-              disabled={authLoading}
-              aria-busy={authLoading}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-wait disabled:opacity-60"
-            >
+            <span className="group relative inline-flex">
+              <button
+                type="submit"
+                disabled={authLoading}
+                aria-busy={authLoading}
+                className="rounded-lg bg-[#172a32] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#29444d] disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                Join room
+              </button>
               {authLoading && (
                 <span
-                  aria-hidden="true"
-                  className="h-3 w-3 animate-spin rounded-full border-2 border-current border-r-transparent"
-                />
+                  role="tooltip"
+                  className="pointer-events-none invisible absolute bottom-full left-1/2 z-20 mb-2 w-max -translate-x-1/2 rounded-md bg-[#172a32] px-3 py-2 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity group-hover:visible group-hover:opacity-100"
+                >
+                  Checking sign-in…
+                </span>
               )}
-              {authLoading ? "Checking session…" : "Join room"}
-            </button>
+            </span>
           </form>
         </section>
 
