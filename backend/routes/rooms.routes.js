@@ -18,13 +18,9 @@ const router = express.Router();
 router.use(authenticate);
 
 router.post("/", createRoomValidator, validateRequest, createRoom);
-
 router.get("/", getRooms);
-
 router.get("/:roomId", getRoom);
-
 router.put("/:roomId", updateRoomValidator, validateRequest, updateRoom);
-
 router.delete("/:roomId", deleteRoom);
 
 export default router;
